@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150">
+  <rect width="280" height="150" rx="14" fill="#f7f6f2"/>
+  <path d="M67 52h146v48H67z" fill="none" stroke="#43515b" stroke-width="3"/>
+  <path d="M67 52V41h24m98 0h24v11M67 100v11h146v-11" fill="none" stroke="#43515b" stroke-width="3"/>
+  <path d="M91 41h12l7-7 12 14 12-14 12 14 7-7h24" fill="none" stroke="#b87945" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M67 69h-15v15h15m146-15h15v15h-15" fill="none" stroke="#4a8d75" stroke-width="3"/>
+  <text x="140" y="82" text-anchor="middle" fill="#43515b" font-family="system-ui,sans-serif" font-size="13">R = 4 Ω</text>
+  <text x="140" y="132" text-anchor="middle" fill="#43515b" font-family="system-ui,sans-serif" font-size="12">V = 12 V · I = V/R</text>
+</svg>

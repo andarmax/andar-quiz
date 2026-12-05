@@ -24,6 +24,20 @@ function levenshteinDistance(left, right) {
   return previous[right.length];
 }
 
+function hasSingleAdjacentTransposition(left, right) {
+  if (left.length !== right.length) return false;
+  const mismatches = [];
+  for (let index = 0; index < left.length; index += 1) {
+    if (left[index] !== right[index]) mismatches.push(index);
+    if (mismatches.length > 2) return false;
+  }
+  if (mismatches.length !== 2) return false;
+  const [first, second] = mismatches;
+  return second === first + 1
+    && left[first] === right[second]
+    && left[second] === right[first];
+}
+
 function numbersIn(value) {
   return (String(value).match(/-?\d+(?:[.,]\d+)?/g) ?? [])
     .map((number) => Number(number.replace(',', '.')))
@@ -35,16 +49,17 @@ export function evaluateAnswer(question, submitted) {
   if (!answer) return { correct: false, feedback: 'Tulis atau pilih jawabanmu dulu, ya.' };
 
   if (question.type === 'mcq') {
-    const correct = answer === normalizeAnswer(question.answer);
+    const correctId = question.answer ?? question.options?.[question.correctIndex]?.id;
+    const correct = typeof correctId === 'string' && answer === normalizeAnswer(correctId);
     return {
       correct,
-      feedback: correct ? 'Tepat sekali! Kamu berhasil.' : 'Belum tepat. Yuk, pahami pembahasannya.',
+      feedback: correct ? 'Jawaban benar.' : 'Jawaban belum tepat. Tinjau pembahasannya.',
     };
   }
 
   const accepted = (question.acceptedAnswers ?? []).map(normalizeAnswer);
   if (accepted.includes(answer)) {
-    return { correct: true, feedback: 'Tepat sekali! Kamu berhasil.' };
+    return { correct: true, feedback: 'Jawaban benar.' };
   }
 
   const submittedNumbers = numbersIn(answer);
@@ -59,10 +74,12 @@ export function evaluateAnswer(question, submitted) {
   }
 
   const typoMatch = accepted.find((candidate) =>
-    candidate.length >= 5 && answer.length >= 5 && levenshteinDistance(candidate, answer) === 1,
+    candidate.length >= 5
+    && answer.length >= 5
+    && (levenshteinDistance(candidate, answer) === 1 || hasSingleAdjacentTransposition(candidate, answer)),
   );
   if (typoMatch) {
-    return { correct: true, feedback: 'Hampir typo, tetapi maksud jawabanmu tepat. Bagus!' };
+    return { correct: true, feedback: 'Jawaban diterima dengan satu perbedaan ejaan ringan.' };
   }
   return { correct: false, feedback: 'Belum tepat. Coba cocokkan kembali jawabanmu dengan konsep pada pembahasan.' };
 }

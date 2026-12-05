@@ -14,8 +14,8 @@
       { "id": "D", "text": "7 buah" }
     ],
     "answer": "B",
-    "hint": "Gabungkan jumlah buah pertama dan yang ditambahkan.",
-    "explanation": "Penjumlahan berarti menggabungkan dua kelompok. Ada 2 buah lalu ditambah 3 buah, sehingga 2 + 3 = 5 buah."
+    "hint": "Jumlahkan 2 buah dengan 3 buah.",
+    "explanation": "2 + 3 = 5. Jumlah buah sekarang adalah 5."
   },
   {
     "id": "sd-mat-002",
@@ -26,8 +26,8 @@
     "question": "Satu dari empat bagian pizza diarsir. Berapa pecahan bagian yang diarsir?",
     "image": "assets/images/sd/pecahan.svg",
     "acceptedAnswers": ["1/4", "seperempat", "satu per empat"],
-    "hint": "Pembilang adalah bagian yang diarsir; penyebut adalah jumlah semua bagian.",
-    "explanation": "Lingkaran dibagi menjadi empat bagian sama besar dan satu bagian diarsir. Pecahannya adalah 1/4, dibaca seperempat."
+    "hint": "Hitung bagian yang diarsir dan jumlah seluruh bagian.",
+    "explanation": "Satu dari empat bagian sama besar diarsir, jadi pecahannya 1/4 atau seperempat."
   },
   {
     "id": "sd-ipa-001",
@@ -38,7 +38,100 @@
     "question": "Jarum jam pada gambar menunjukkan pukul berapa?",
     "image": "assets/images/sd/waktu.svg",
     "acceptedAnswers": ["3", "pukul 3", "jam 3", "03.00", "3.00"],
-    "hint": "Jarum panjang menunjuk angka 12 dan jarum pendek menunjuk angka 3.",
-    "explanation": "Jarum panjang yang menunjuk angka 12 berarti menitnya 00. Jarum pendek menunjuk angka 3, jadi waktunya pukul 3 atau 03.00."
+    "hint": "Jarum panjang menunjukkan menit; jarum pendek menunjukkan jam.",
+    "explanation": "Jarum panjang di angka 12 berarti menit ke-00. Jarum pendek di angka 3 menunjukkan pukul 03.00."
+  },
+  {
+    "id": "sd-mat-003",
+    "jenjang": "SD",
+    "mapel": "Matematika",
+    "type": "mcq",
+    "points": 12,
+    "question": "Tiga perempat dari 20 kelereng adalah berapa?",
+    "image": "assets/images/sd/pecahan-20.svg",
+    "imageAlt": "Lingkaran dibagi empat dengan tiga bagian diarsir, serta keterangan 20 kelereng.",
+    "options": [
+      { "id": "A", "text": "10 kelereng" },
+      { "id": "B", "text": "12 kelereng" },
+      { "id": "C", "text": "15 kelereng" },
+      { "id": "D", "text": "16 kelereng" }
+    ],
+    "answer": "C",
+    "correctIndex": 2,
+    "hint": "Tentukan nilai seperempat dari 20, lalu kalikan tiga.",
+    "explanation": "Seperempat dari 20 adalah 20 ÷ 4 = 5. Tiga perempatnya 3 × 5 = 15 kelereng."
+  },
+  {
+    "id": "sd-mat-004",
+    "jenjang": "SD",
+    "mapel": "Matematika",
+    "type": "fill",
+    "points": 20,
+    "question": "Kebun berbentuk persegi panjang memiliki panjang 8 m dan lebar 5 m. Berapa kelilingnya?",
+    "acceptedAnswers": ["26", "26 m", "26m"],
+    "hint": "Jumlahkan dua sisi panjang dan dua sisi lebar.",
+    "explanation": "Keliling = 2 × (8 m + 5 m) = 26 m."
+  },
+  {
+    "id": "sd-ipa-002",
+    "jenjang": "SD",
+    "mapel": "IPA",
+    "type": "mcq",
+    "points": 12,
+    "question": "Bagian tumbuhan yang menyerap air dari tanah adalah ...",
+    "image": "assets/images/sd/akar-tumbuhan.svg",
+    "imageAlt": "Diagram tumbuhan yang menunjukkan akar di dalam tanah dan aliran air.",
+    "options": [
+      { "id": "A", "text": "Daun" },
+      { "id": "B", "text": "Batang" },
+      { "id": "C", "text": "Akar" },
+      { "id": "D", "text": "Bunga" }
+    ],
+    "answer": "C",
+    "correctIndex": 2,
+    "hint": "Bagian ini tumbuh di dalam tanah.",
+    "explanation": "Akar tumbuh di dalam tanah dan menyerap air serta mineral untuk tumbuhan."
+  },
+  {
+    "id": "sd-ipa-003",
+    "jenjang": "SD",
+    "mapel": "IPA",
+    "type": "fill",
+    "points": 20,
+    "question": "Pada tekanan udara normal, air mendidih pada suhu berapa derajat Celsius?",
+    "acceptedAnswers": ["100", "100°C", "100 °C", "100 derajat Celsius"],
+    "hint": "Titik didih air pada skala Celsius adalah seratus derajat.",
+    "explanation": "Pada tekanan udara normal, air mendidih pada suhu 100°C."
+  },
+  {
+    "id": "sd-ips-001",
+    "jenjang": "SD",
+    "mapel": "IPS",
+    "type": "mcq",
+    "points": 12,
+    "question": "Bagian peta yang menjelaskan arti simbol disebut ...",
+    "image": "assets/images/sd/legenda-peta.svg",
+    "imageAlt": "Potongan peta dengan legenda simbol sungai dan jalan.",
+    "options": [
+      { "id": "A", "text": "Skala" },
+      { "id": "B", "text": "Mata angin" },
+      { "id": "C", "text": "Legenda" },
+      { "id": "D", "text": "Garis tepi" }
+    ],
+    "answer": "C",
+    "correctIndex": 2,
+    "hint": "Periksa keterangan yang menerangkan tanda pada peta.",
+    "explanation": "Legenda berisi keterangan arti simbol, seperti garis biru untuk sungai atau garis hitam untuk jalan."
+  },
+  {
+    "id": "sd-bindo-001",
+    "jenjang": "SD",
+    "mapel": "Bahasa Indonesia",
+    "type": "fill",
+    "points": 20,
+    "question": "Apa lawan kata dari “rajin”?",
+    "acceptedAnswers": ["malas"],
+    "hint": "Pikirkan sifat orang yang enggan menyelesaikan tugas.",
+    "explanation": "Lawan kata “rajin” adalah “malas”."
   }
 ]

@@ -14,7 +14,12 @@
     <a class="skip-link" href="#main-content">Lewati ke konten</a>
     <header class="topbar">
       <a class="brand" href="#home" aria-label="andar-quiz, beranda">
-        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <path d="M5 25 12 7h6l9 18h-6l-2-5H12l-2 5H5Zm9-10h3l-2-4-1 4Z" fill="currentColor"/>
+            <path d="M6 28h20" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
         <span>andar<span class="brand-accent">-quiz</span></span>
       </a>
       <nav class="main-nav" aria-label="Navigasi utama">
@@ -24,7 +29,10 @@
         <button class="nav-link" data-view="builder" type="button">Pembuat soal</button>
       </nav>
       <div class="score-pill" aria-live="polite">
-        <span aria-hidden="true">✦</span>
+        <svg class="points-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 5.5v9M12 7.5H9a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H7.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"/>
+        </svg>
         <strong id="points-total">0</strong>
         <span>poin</span>
       </div>
@@ -34,27 +42,21 @@
       <section id="view-quiz" class="view is-visible" aria-labelledby="page-title">
         <div class="hero">
           <div class="hero-copy">
-            <p class="eyebrow">RUANG BELAJAR KECILMU</p>
-            <h1 id="page-title">Belajar itu<br><span class="text-gradient">lebih seru bareng.</span></h1>
-            <p class="hero-intro">Pilih tantanganmu, jawab dengan santai, lalu pahami cerita di balik setiap jawaban.</p>
+            <p class="eyebrow">LATIHAN SD · SMP · SMA</p>
+            <h1 id="page-title">Latihan soal.<br><span class="text-gradient">Pantau progres.</span></h1>
+            <p class="hero-intro">Pilih jenjang dan mata pelajaran. Jawab soal, pelajari pembahasan, lalu lihat hasil latihanmu.</p>
             <div class="hero-stats">
               <span><b id="solved-total">0</b> soal dipahami</span>
               <span class="stat-divider" aria-hidden="true"></span>
               <span><b id="streak-total">0</b> streak saat ini</span>
             </div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✳</div>
-            <div class="hero-book"><span></span><span></span><span></span><i>?</i></div>
-            <div class="floating-note note-one">ide baru!</div><div class="floating-note note-two">+ poin</div>
-          </div>
         </div>
 
         <div class="content-grid">
           <section class="quiz-column" aria-labelledby="quiz-heading">
             <div class="section-heading">
-              <div><p class="eyebrow">MULAI PETUALANGAN</p><h2 id="quiz-heading">Latihan hari ini</h2></div>
+              <div><p class="eyebrow">SESI LATIHAN</p><h2 id="quiz-heading">Pilih soal</h2></div>
               <button id="mode-toggle" class="mode-toggle" type="button" aria-pressed="false">Mode tantangan <span>○</span></button>
             </div>
             <form id="quiz-filters" class="filter-row">
@@ -78,19 +80,19 @@
 
           <aside class="side-column">
             <section class="side-card progress-card">
-              <div class="side-card-heading"><span class="side-icon icon-lilac">✦</span><span class="eyebrow">PROGRESMU</span></div>
-              <h3>Pelan-pelan, pasti bisa.</h3>
-              <p>Setiap soal adalah satu langkah maju.</p>
+              <div class="side-card-heading"><span class="side-icon icon-lilac" aria-hidden="true">↗</span><span class="eyebrow">PROGRES</span></div>
+              <h3>Progres latihan</h3>
+              <p>Jumlah soal yang sudah dijawab.</p>
               <div class="progress-track"><span id="progress-bar"></span></div>
               <div class="progress-label"><span id="progress-caption">0 soal dijawab</span><span id="progress-percent">0%</span></div>
             </section>
             <section class="side-card tip-card">
-              <div class="side-card-heading"><span class="side-icon icon-yellow">☼</span><span class="eyebrow">PENGINGAT HARI INI</span></div>
-              <p class="tip-quote">“Salah bukan berarti gagal. Itu tanda kamu sedang mencoba.”</p>
-              <span class="tip-credit">— Catatan kecil untukmu</span>
+              <div class="side-card-heading"><span class="side-icon icon-yellow" aria-hidden="true">i</span><span class="eyebrow">PETUNJUK</span></div>
+              <p class="tip-quote">Gunakan petunjuk untuk membuka satu langkah berikutnya.</p>
+              <span class="tip-credit">Petunjuk tersedia di setiap soal.</span>
             </section>
             <section class="side-card quick-shop">
-              <div><span class="eyebrow">POINMU BISA JADI APA?</span><h3>Hadiah kecil menanti</h3></div>
+              <div><span class="eyebrow">GUNAKAN POIN</span><h3>Hint, retry, dan tema</h3></div>
               <button class="text-button" type="button" data-view="shop">Lihat toko <span aria-hidden="true">→</span></button>
             </section>
           </aside>
@@ -98,17 +100,17 @@
       </section>
 
       <section id="view-shop" class="view page-view" aria-labelledby="shop-title" hidden>
-        <div class="page-heading"><p class="eyebrow">TOKO POIN</p><h1 id="shop-title">Sedikit hadiah, banyak semangat.</h1><p>Tukarkan poin hasil belajarmu dengan tampilan baru atau bantuan belajar.</p></div>
+        <div class="page-heading"><p class="eyebrow">TOKO POIN</p><h1 id="shop-title">Buka fitur dan tema.</h1><p>Tukarkan poin untuk hint, retry, dan tampilan tambahan.</p></div>
         <div id="shop-items" class="shop-grid"></div>
       </section>
 
       <section id="view-mistakes" class="view page-view" aria-labelledby="mistakes-title" hidden>
-        <div class="page-heading"><p class="eyebrow">BELAJAR DARI PERJALANAN</p><h1 id="mistakes-title">Kesalahan yang jadi bekal.</h1><p>Soal yang pernah menjebakmu tersimpan di sini, lengkap dengan pembahasannya.</p></div>
+        <div class="page-heading"><p class="eyebrow">RIWAYAT JAWABAN</p><h1 id="mistakes-title">Soal untuk diulas.</h1><p>Jawaban salah tersimpan bersama pembahasan dan bisa dicoba lagi.</p></div>
         <div id="mistake-list" class="mistake-list"></div>
       </section>
 
       <section id="view-builder" class="view page-view" aria-labelledby="builder-title" hidden>
-        <div class="page-heading"><p class="eyebrow">RUANG KREASI</p><h1 id="builder-title">Bikin soal versimu.</h1><p>Tulis tantangan baru, lihat pratinjaunya, lalu simpan atau bagikan sebagai JSON.</p></div>
+        <div class="page-heading"><p class="eyebrow">PEMBUAT SOAL</p><h1 id="builder-title">Buat soal latihan.</h1><p>Isi pertanyaan, periksa pratinjau, lalu simpan atau ekspor sebagai JSON.</p></div>
         <div class="builder-layout">
           <form id="builder-form" class="builder-form">
             <div class="builder-fields">
@@ -145,10 +147,10 @@
       </section>
     </main>
 
-    <footer class="footer"><span class="brand-mark small" aria-hidden="true">A</span><span>andar-quiz</span><span class="footer-dot">·</span><span>Belajar dengan rasa ingin tahu.</span><span class="footer-dot">·</span><span>Kredit developer: ANDAR</span></footer>
+    <footer class="footer"><span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 25 12 7h6l9 18h-6l-2-5H12l-2 5H5Zm9-10h3l-2-4-1 4Z" fill="currentColor"/><path d="M6 28h20" stroke="currentColor" stroke-width="2"/></svg></span><span>andar-quiz</span><span class="footer-dot">·</span><span>Kredit developer: ANDAR</span></footer>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title">
-      <div class="dialog-symbol" id="result-symbol">✦</div><h2 id="result-title">Jawabanmu</h2><p id="result-message"></p>
+      <div class="dialog-symbol" id="result-symbol">✓</div><h2 id="result-title">Jawaban</h2><p id="result-message"></p>
       <div id="result-explanation" class="result-explanation"></div>
       <button id="result-next" class="button button-primary" type="button">Lanjutkan</button>
     </dialog>

@@ -39,7 +39,11 @@ export function validateQuestion(question) {
   if (question.type === 'mcq') {
     if (!Array.isArray(question.options) || question.options.length < 2) return 'Pilihan ganda membutuhkan minimal dua opsi.';
     if (!question.options.every((option) => typeof option.id === 'string' && typeof option.text === 'string' && option.text.trim())) return 'Setiap pilihan harus memiliki id dan teks.';
-    if (!question.options.some((option) => option.id === question.answer)) return 'Jawaban benar harus cocok dengan salah satu pilihan.';
+    const correctId = question.answer ?? question.options[question.correctIndex]?.id;
+    if (!question.options.some((option) => option.id === correctId)) return 'Jawaban benar harus cocok dengan salah satu pilihan.';
+    if (question.correctIndex !== undefined && (!Number.isInteger(question.correctIndex) || question.options[question.correctIndex]?.id !== correctId)) {
+      return 'correctIndex harus menunjuk ke pilihan dengan jawaban benar.';
+    }
   }
   if (question.type === 'fill' && (!Array.isArray(question.acceptedAnswers) || !question.acceptedAnswers.some((answer) => typeof answer === 'string' && answer.trim()))) {
     return 'Isian membutuhkan minimal satu acceptedAnswer.';
@@ -65,6 +69,7 @@ function collectQuestion() {
       .map((id) => ({ id, text: String(values[`option${id}`] ?? '').trim() }))
       .filter((option) => option.text);
     question.answer = values.answer;
+    question.correctIndex = question.options.findIndex((option) => option.id === question.answer);
   } else {
     question.acceptedAnswers = values.acceptedAnswers.split('|').map((answer) => answer.trim()).filter(Boolean);
   }
@@ -136,12 +141,13 @@ function loadQuestion(question) {
   form.elements.explanation.value = question.explanation;
   if (question.type === 'mcq') {
     for (const id of ['A', 'B', 'C', 'D']) form.elements[`option${id}`].value = question.options.find((option) => option.id === id)?.text ?? '';
-    form.elements.answer.value = question.answer;
+    form.elements.answer.value = question.answer ?? question.options[question.correctIndex]?.id ?? '';
   } else {
     form.elements.acceptedAnswers.value = question.acceptedAnswers.join(' | ');
   }
   document.querySelector('#builder-type').dispatchEvent(new Event('change'));
-  document.querySelector('#builder-title').scrollIntoView({ behavior: 'smooth' });
+  const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  document.querySelector('#builder-title').scrollIntoView({ behavior: scrollBehavior });
   updatePreview();
 }
 

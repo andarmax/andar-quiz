@@ -17,6 +17,7 @@ Buka `http://localhost:8000`. Tidak ada dependensi npm yang perlu dipasang. Prog
 ## Fitur
 
 - Latihan pilihan ganda dan isian untuk tiga jenjang, dengan filter jenjang/mapel/tipe, hint, pembahasan, poin, streak, dan mode tantangan 45 detik.
+- Bank contoh berisi 27 soal (9 per jenjang), termasuk 18 soal tambahan dengan sembilan ilustrasi SVG lokal baru.
 - Hadiah diberikan hanya untuk jawaban benar pertama per ID soal; pengulangan dan retry tidak menghasilkan poin lagi.
 - Toko tema, petunjuk sekali pakai, dan akses untuk mencoba ulang soal pada mistake bank.
 - Question Builder mendukung live preview, edit/hapus, validasi, impor/ekspor JSON, dan penyimpanan lokal.
@@ -39,12 +40,12 @@ Contoh soal isian:
   "question": "Jika luas persegi adalah 144 cm², berapa panjang sisinya (dalam cm)?",
   "image": "assets/images/smp/persegi.svg",
   "acceptedAnswers": ["12", "12 cm"],
-  "hint": "Cari bilangan yang jika dikalikan dirinya sendiri hasilnya 144.",
-  "explanation": "Luas persegi = sisi × sisi. Karena 12 × 12 = 144, panjang sisinya adalah 12 cm."
+  "hint": "Sisi persegi adalah akar kuadrat dari luasnya.",
+  "explanation": "Luas = sisi², maka sisi = √144 = 12 cm karena 12 × 12 = 144."
 }
 ```
 
-Soal `mcq` menggunakan `options` berupa array `{ "id": "A", "text": "..." }` dan `answer` yang sama dengan salah satu ID pilihan. Isian memakai array `acceptedAnswers`. `hint` dan `explanation` wajib diisi; `image`/`explanationImage` opsional dan harus menunjuk gambar lokal yang tersedia. Untuk soal kustom, gunakan Question Builder agar data tervalidasi sebelum disimpan.
+Soal `mcq` menggunakan empat `options` berupa array `{ "id": "A", "text": "..." }`, `answer` yang sama dengan salah satu ID pilihan, dan `correctIndex` (0–3) yang menunjuk opsi benar tersebut. Isian memakai array `acceptedAnswers`. `hint` dan `explanation` wajib diisi; `image`/`explanationImage` opsional dan harus menunjuk gambar lokal yang tersedia. Untuk soal kustom, gunakan Question Builder agar data tervalidasi sebelum disimpan.
 
 ## Deploy ke GitHub Pages
 

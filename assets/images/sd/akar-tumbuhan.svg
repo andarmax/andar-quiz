@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150">
+  <rect width="280" height="150" rx="14" fill="#f7f6f2"/>
+  <path d="M24 91h232" stroke="#92745b" stroke-width="3"/>
+  <path d="M139 91V50m0 14-23-18m23 29 24-21" fill="none" stroke="#477c5e" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="106" cy="46" rx="19" ry="10" transform="rotate(25 106 46)" fill="#6ba578"/>
+  <ellipse cx="174" cy="52" rx="19" ry="10" transform="rotate(-25 174 52)" fill="#6ba578"/>
+  <path d="M139 92c-1 16-22 19-17 42m17-42c6 15 21 18 18 42m-18-32-14 17m14-13 13 14" fill="none" stroke="#9c7055" stroke-width="4" stroke-linecap="round"/>
+  <path d="M82 116h32m53 0h32" stroke="#4d91ae" stroke-width="3" stroke-linecap="round"/>
+  <text x="45" y="133" fill="#43515b" font-family="system-ui,sans-serif" font-size="12">air dan mineral</text>
+  <text x="204" y="87" fill="#43515b" font-family="system-ui,sans-serif" font-size="12">akar</text>
+</svg>

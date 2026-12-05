@@ -10,7 +10,7 @@ Rancang perubahan yang mempertahankan deployment statis GitHub Pages tanpa serve
 ## Kontrak soal
 
 - Semua soal memiliki `id` unik, `jenjang` (`SD`, `SMP`, `SMA`), `mapel`, `type`, `points` bulat positif, `question`, `hint`, dan `explanation`.
-- `mcq` memerlukan `options: [{ "id": "A", "text": "..." }]` dan `answer` yang cocok dengan salah satu `options[].id`.
+- `mcq` memerlukan empat `options: [{ "id": "A", "text": "..." }]`, `answer` yang cocok dengan salah satu `options[].id`, dan `correctIndex` (0–3) yang menunjuk opsi sama.
 - `fill` memerlukan `acceptedAnswers` sebagai array string alternatif yang telah ditinjau. Jawaban numerik boleh menerima variasi format/satuan yang masuk akal.
 - `image` dan `explanationImage` opsional, harus mengarah ke path aset lokal yang aman. Jangan membuat data soal mengandung HTML.
 - Jangan mengubah tipe atau nama field tanpa memperbarui validator, builder, evaluator, bank JSON, dan dokumentasi.

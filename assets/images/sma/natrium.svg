@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150">
+  <rect width="280" height="150" rx="14" fill="#f7f6f2"/>
+  <circle cx="111" cy="77" r="43" fill="#fff" stroke="#71808a" stroke-width="2"/>
+  <circle cx="111" cy="77" r="22" fill="#e9f1eb" stroke="#4a8d75" stroke-width="2"/>
+  <circle cx="111" cy="77" r="6" fill="#c46d66"/>
+  <circle cx="155" cy="77" r="4" fill="#b87945"/>
+  <text x="200" y="63" text-anchor="middle" fill="#27313b" font-family="system-ui,sans-serif" font-size="16">²³₁₁Na</text>
+  <text x="200" y="89" text-anchor="middle" fill="#66717b" font-family="system-ui,sans-serif" font-size="12">massa 23</text>
+  <text x="200" y="108" text-anchor="middle" fill="#66717b" font-family="system-ui,sans-serif" font-size="12">nomor atom 11</text>
+</svg>

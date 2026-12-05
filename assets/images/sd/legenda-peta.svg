@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150">
+  <rect width="280" height="150" rx="14" fill="#f7f6f2"/>
+  <path d="M20 111 53 73l27 18 36-49 37 33 32-27 74 53" fill="none" stroke="#c6d6c6" stroke-width="15"/>
+  <path d="M31 22v82m-8-72 8-12 8 12" fill="none" stroke="#45545d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="28" y="18" fill="#45545d" font-family="system-ui,sans-serif" font-size="10">U</text>
+  <rect x="144" y="81" width="116" height="54" rx="7" fill="#fff" stroke="#aab4ae"/>
+  <path d="M155 96h16" stroke="#4d8eaf" stroke-width="4"/>
+  <text x="178" y="100" fill="#45545d" font-family="system-ui,sans-serif" font-size="10">sungai</text>
+  <path d="M155 112h16" stroke="#606b70" stroke-width="4"/>
+  <text x="178" y="116" fill="#45545d" font-family="system-ui,sans-serif" font-size="10">jalan</text>
+</svg>

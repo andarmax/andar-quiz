@@ -2,9 +2,9 @@ import { storage } from './storage.js';
 
 export const catalog = [
   { id: 'theme-ocean', name: 'Tema Samudra', description: 'Nuansa biru yang tenang untuk sesi belajar.', price: 60, icon: '◉', kind: 'theme', theme: 'ocean' },
-  { id: 'theme-sunrise', name: 'Tema Senja', description: 'Warna hangat untuk menemani ide-ide baru.', price: 60, icon: '☼', kind: 'theme', theme: 'sunrise' },
-  { id: 'theme-night', name: 'Tema Malam', description: 'Tampilan gelap yang nyaman untuk belajar malam.', price: 80, icon: '☾', kind: 'theme', theme: 'night' },
-  { id: 'hint-pack', name: 'Satu petunjuk', description: 'Buka satu petunjuk untuk soal apa pun.', price: 5, icon: '✦', kind: 'hint-pack' },
+  { id: 'theme-sunrise', name: 'Tema Senja', description: 'Warna hangat untuk antarmuka.', price: 60, icon: '◐', kind: 'theme', theme: 'sunrise' },
+  { id: 'theme-night', name: 'Tema Malam', description: 'Tampilan gelap dengan kontras nyaman.', price: 80, icon: '◑', kind: 'theme', theme: 'night' },
+  { id: 'hint-pack', name: 'Satu petunjuk', description: 'Buka satu petunjuk untuk soal apa pun.', price: 5, icon: '?', kind: 'hint-pack' },
   { id: 'mistake-retry', name: 'Ulangi soal keliru', description: 'Buka kesempatan mencoba ulang dari bank kesalahan.', price: 35, icon: '↻', kind: 'retry' },
 ];
 

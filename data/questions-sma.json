@@ -14,8 +14,8 @@
       { "id": "D", "text": "14" }
     ],
     "answer": "C",
-    "hint": "Ganti setiap x pada rumus dengan angka 4.",
-    "explanation": "Substitusikan x = 4 ke fungsi: f(4) = 2(4) + 3 = 8 + 3 = 11."
+    "hint": "Substitusikan 4 untuk x pada fungsi.",
+    "explanation": "f(4) = 2(4) + 3 = 8 + 3 = 11."
   },
   {
     "id": "sma-mat-002",
@@ -26,8 +26,8 @@
     "question": "Lingkaran memiliki jari-jari 7 cm. Berapa luasnya? Gunakan π = 22/7.",
     "image": "assets/images/sma/lingkaran.svg",
     "acceptedAnswers": ["154", "154 cm2", "154 cm²"],
-    "hint": "Gunakan rumus luas lingkaran π × r × r.",
-    "explanation": "Luas lingkaran = πr². Dengan π = 22/7 dan r = 7, luasnya = 22/7 × 7 × 7 = 154 cm²."
+    "hint": "Gunakan A = πr² dengan r = 7 cm.",
+    "explanation": "A = (22/7) × 7² = 154 cm²."
   },
   {
     "id": "sma-kimia-001",
@@ -38,7 +38,100 @@
     "question": "Berapa jumlah atom hidrogen dalam satu molekul air?",
     "image": "assets/images/sma/kimia.svg",
     "acceptedAnswers": ["2", "dua", "2 atom", "dua atom"],
-    "hint": "Perhatikan angka kecil setelah lambang H pada rumus H₂O.",
-    "explanation": "Rumus air adalah H₂O. Angka kecil 2 setelah H menunjukkan ada dua atom hidrogen, sedangkan O tanpa angka berarti satu atom oksigen."
+    "hint": "Angka indeks setelah lambang unsur menyatakan jumlah atomnya.",
+    "explanation": "Indeks 2 pada H₂O menunjukkan dua atom hidrogen; O tanpa indeks berarti satu atom oksigen."
+  },
+  {
+    "id": "sma-mat-003",
+    "jenjang": "SMA",
+    "mapel": "Matematika",
+    "type": "mcq",
+    "points": 14,
+    "question": "Akar-akar persamaan x² − 5x + 6 = 0 adalah ...",
+    "image": "assets/images/sma/akar-kuadrat.svg",
+    "imageAlt": "Grafik parabola persamaan kuadrat yang memotong sumbu x di 2 dan 3.",
+    "options": [
+      { "id": "A", "text": "x = 1 dan x = 6" },
+      { "id": "B", "text": "x = 2 dan x = 3" },
+      { "id": "C", "text": "x = −2 dan x = −3" },
+      { "id": "D", "text": "x = −1 dan x = −6" }
+    ],
+    "answer": "B",
+    "correctIndex": 1,
+    "hint": "Cari dua bilangan dengan hasil kali 6 dan jumlah 5.",
+    "explanation": "x² − 5x + 6 = (x − 2)(x − 3) = 0, sehingga x = 2 atau x = 3."
+  },
+  {
+    "id": "sma-fis-001",
+    "jenjang": "SMA",
+    "mapel": "Fisika",
+    "type": "mcq",
+    "points": 14,
+    "question": "Resistor 4 Ω dihubungkan dengan tegangan 12 V. Berapa arus listriknya?",
+    "image": "assets/images/sma/hukum-ohm.svg",
+    "imageAlt": "Rangkaian listrik dengan resistor 4 ohm dan tegangan 12 volt.",
+    "options": [
+      { "id": "A", "text": "2 A" },
+      { "id": "B", "text": "3 A" },
+      { "id": "C", "text": "8 A" },
+      { "id": "D", "text": "48 A" }
+    ],
+    "answer": "B",
+    "correctIndex": 1,
+    "hint": "Susun ulang V = IR untuk mencari I.",
+    "explanation": "Hukum Ohm memberi I = V/R = 12 V ÷ 4 Ω = 3 A."
+  },
+  {
+    "id": "sma-kimia-002",
+    "jenjang": "SMA",
+    "mapel": "Kimia",
+    "type": "mcq",
+    "points": 14,
+    "question": "Isotop natrium-23 memiliki nomor atom 11. Berapa jumlah neutronnya?",
+    "image": "assets/images/sma/natrium.svg",
+    "imageAlt": "Notasi isotop natrium-23 dengan nomor atom 11.",
+    "options": [
+      { "id": "A", "text": "11" },
+      { "id": "B", "text": "12" },
+      { "id": "C", "text": "23" },
+      { "id": "D", "text": "34" }
+    ],
+    "answer": "B",
+    "correctIndex": 1,
+    "hint": "Jumlah neutron = nomor massa − nomor atom.",
+    "explanation": "23 − 11 = 12 neutron."
+  },
+  {
+    "id": "sma-bio-001",
+    "jenjang": "SMA",
+    "mapel": "Biologi",
+    "type": "fill",
+    "points": 22,
+    "question": "Organel tempat utama respirasi sel aerob dan produksi sebagian besar ATP adalah ...",
+    "acceptedAnswers": ["mitokondria"],
+    "hint": "Organel ini memiliki membran dalam berlipat-lipat.",
+    "explanation": "Mitokondria menjalankan tahap utama respirasi aerob dan menghasilkan sebagian besar ATP sel."
+  },
+  {
+    "id": "sma-ekonomi-001",
+    "jenjang": "SMA",
+    "mapel": "Ekonomi",
+    "type": "fill",
+    "points": 23,
+    "question": "Usaha menjual 150 barang dengan harga Rp20.000 per barang. Berapa penerimaan totalnya?",
+    "acceptedAnswers": ["3000000", "3.000.000", "Rp3000000", "Rp 3.000.000", "3000000 rupiah", "3.000.000 rupiah"],
+    "hint": "Kalikan harga per barang dengan jumlah barang terjual.",
+    "explanation": "Penerimaan total = Rp20.000 × 150 = Rp3.000.000."
+  },
+  {
+    "id": "sma-informatika-001",
+    "jenjang": "SMA",
+    "mapel": "Informatika",
+    "type": "fill",
+    "points": 22,
+    "question": "Ubah bilangan biner 10110₂ ke bilangan desimal.",
+    "acceptedAnswers": ["22", "22 desimal"],
+    "hint": "Bobot digit dari kanan ke kiri adalah 1, 2, 4, 8, dan 16.",
+    "explanation": "10110₂ = (1 × 16) + (0 × 8) + (1 × 4) + (1 × 2) + (0 × 1) = 22₁₀."
   }
 ]

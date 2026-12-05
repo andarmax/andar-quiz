@@ -77,7 +77,8 @@ export class QuizEngine {
     this.hintShown = true;
     let text = question.hint;
     if (question.type === 'mcq' && Array.isArray(question.options)) {
-      const wrong = question.options.find((option) => option.id !== question.answer);
+      const correctId = question.answer ?? question.options[question.correctIndex]?.id;
+      const wrong = question.options.find((option) => option.id !== correctId);
       if (wrong) text += ` (Pilihan “${wrong.text}” dapat dieliminasi.)`;
     }
     if (question.type === 'fill' && question.acceptedAnswers?.[0]) {
