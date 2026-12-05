@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+  <rect width="240" height="150" rx="18" fill="#f2edff"/>
+  <path d="M38 118h170M61 133V20" stroke="#9c92b6" stroke-width="2"/>
+  <path d="M73 109 110 75l31 12 42-49" fill="none" stroke="#7557e8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="110" cy="75" r="5" fill="#e99f5b"/><circle cx="141" cy="87" r="5" fill="#e99f5b"/>
+  <text x="120" y="145" text-anchor="middle" fill="#6a6790" font-family="sans-serif" font-size="13">f(x) = 2x + 3</text>
+</svg>

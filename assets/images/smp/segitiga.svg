@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+  <rect width="240" height="150" rx="18" fill="#eaf8f5"/>
+  <path d="M55 120 120 25l65 95z" fill="#8bd6bf" stroke="#389f80" stroke-width="4"/>
+  <path d="M120 25v95" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>
+  <text x="120" y="144" text-anchor="middle" fill="#497e70" font-family="sans-serif" font-size="13">alas 12 cm · tinggi 8 cm</text>
+</svg>

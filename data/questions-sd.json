@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sd-mat-001",
+    "jenjang": "SD",
+    "mapel": "Matematika",
+    "type": "mcq",
+    "points": 10,
+    "question": "Ada 2 buah di meja, lalu ditambah 3 buah lagi. Berapa jumlah buah sekarang?",
+    "image": "assets/images/sd/buah.svg",
+    "options": [
+      { "id": "A", "text": "4 buah" },
+      { "id": "B", "text": "5 buah" },
+      { "id": "C", "text": "6 buah" },
+      { "id": "D", "text": "7 buah" }
+    ],
+    "answer": "B",
+    "hint": "Gabungkan jumlah buah pertama dan yang ditambahkan.",
+    "explanation": "Penjumlahan berarti menggabungkan dua kelompok. Ada 2 buah lalu ditambah 3 buah, sehingga 2 + 3 = 5 buah."
+  },
+  {
+    "id": "sd-mat-002",
+    "jenjang": "SD",
+    "mapel": "Matematika",
+    "type": "fill",
+    "points": 12,
+    "question": "Satu dari empat bagian pizza diarsir. Berapa pecahan bagian yang diarsir?",
+    "image": "assets/images/sd/pecahan.svg",
+    "acceptedAnswers": ["1/4", "seperempat", "satu per empat"],
+    "hint": "Pembilang adalah bagian yang diarsir; penyebut adalah jumlah semua bagian.",
+    "explanation": "Lingkaran dibagi menjadi empat bagian sama besar dan satu bagian diarsir. Pecahannya adalah 1/4, dibaca seperempat."
+  },
+  {
+    "id": "sd-ipa-001",
+    "jenjang": "SD",
+    "mapel": "IPA",
+    "type": "fill",
+    "points": 12,
+    "question": "Jarum jam pada gambar menunjukkan pukul berapa?",
+    "image": "assets/images/sd/waktu.svg",
+    "acceptedAnswers": ["3", "pukul 3", "jam 3", "03.00", "3.00"],
+    "hint": "Jarum panjang menunjuk angka 12 dan jarum pendek menunjuk angka 3.",
+    "explanation": "Jarum panjang yang menunjuk angka 12 berarti menitnya 00. Jarum pendek menunjuk angka 3, jadi waktunya pukul 3 atau 03.00."
+  }
+]

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+  <rect width="240" height="150" rx="18" fill="#edf8f5"/>
+  <circle cx="120" cy="70" r="47" fill="#c4eee0" stroke="#389f80" stroke-width="4"/>
+  <path d="M120 70h47" stroke="#387f70" stroke-width="4"/><circle cx="120" cy="70" r="4" fill="#387f70"/>
+  <text x="120" y="140" text-anchor="middle" fill="#497e70" font-family="sans-serif" font-size="14">r = 7 cm</text>
+</svg>

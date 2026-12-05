@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+  <rect width="240" height="140" rx="18" fill="#fff7df"/>
+  <circle cx="87" cy="73" r="29" fill="#f3a955"/><path d="M87 44c2-12 10-18 20-18" fill="none" stroke="#52a76f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="153" cy="73" r="29" fill="#ec7770"/><path d="M153 44c2-12 10-18 20-18" fill="none" stroke="#52a76f" stroke-width="6" stroke-linecap="round"/>
+  <text x="120" y="126" text-anchor="middle" fill="#856b42" font-family="sans-serif" font-size="15">2 buah + 3 buah</text>
+</svg>

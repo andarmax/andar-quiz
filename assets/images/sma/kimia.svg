@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+  <rect width="240" height="150" rx="18" fill="#fff5e8"/>
+  <circle cx="78" cy="74" r="23" fill="#f2bb5b"/><circle cx="120" cy="74" r="23" fill="#9a87e9"/><circle cx="162" cy="74" r="23" fill="#64c2a4"/>
+  <text x="78" y="80" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="bold" font-size="16">2</text>
+  <text x="120" y="80" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="bold" font-size="16">H</text>
+  <text x="162" y="80" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="bold" font-size="16">O</text>
+  <text x="120" y="128" text-anchor="middle" fill="#88734f" font-family="sans-serif" font-size="14">Rumus air: H₂O</text>
+</svg>

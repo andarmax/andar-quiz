@@ -1,0 +1,204 @@
+import { storage } from './storage.js';
+
+const form = document.querySelector('#builder-form');
+const errorMessage = document.querySelector('#builder-error');
+const preview = document.querySelector('#builder-preview');
+const mcqFields = document.querySelector('#mcq-builder-fields');
+const fillField = document.querySelector('#fill-builder-field');
+const customList = document.querySelector('#custom-question-list');
+const countLabel = document.querySelector('#custom-count');
+const imagePattern = /^assets\/images\/[a-zA-Z0-9/_-]+\.(?:svg|webp|png|jpe?g)$/i;
+let editId = '';
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function safeImagePath(value) {
+  return typeof value === 'string' && imagePattern.test(value) && !value.includes('..') ? value : '';
+}
+
+function formValues() {
+  return Object.fromEntries(new FormData(form).entries());
+}
+
+export function validateQuestion(question) {
+  if (!question || typeof question !== 'object' || Array.isArray(question)) return 'Setiap soal harus berupa objek.';
+  if (typeof question.id !== 'string' || !question.id.trim()) return 'Soal harus memiliki id.';
+  if (!['SD', 'SMP', 'SMA'].includes(question.jenjang)) return 'Jenjang harus SD, SMP, atau SMA.';
+  if (typeof question.mapel !== 'string' || !question.mapel.trim()) return 'Mata pelajaran wajib diisi.';
+  if (!['mcq', 'fill'].includes(question.type)) return 'Tipe soal harus mcq atau fill.';
+  if (!Number.isInteger(question.points) || question.points < 1 || question.points > 100) return 'Poin harus berupa bilangan bulat 1–100.';
+  if (typeof question.question !== 'string' || !question.question.trim()) return 'Teks pertanyaan wajib diisi.';
+  if (typeof question.hint !== 'string' || !question.hint.trim()) return 'Petunjuk wajib diisi.';
+  if (typeof question.explanation !== 'string' || !question.explanation.trim()) return 'Pembahasan wajib diisi.';
+  if (question.image && !safeImagePath(question.image)) return 'Gambar harus berupa path lokal yang aman di assets/images/.';
+  if (question.type === 'mcq') {
+    if (!Array.isArray(question.options) || question.options.length < 2) return 'Pilihan ganda membutuhkan minimal dua opsi.';
+    if (!question.options.every((option) => typeof option.id === 'string' && typeof option.text === 'string' && option.text.trim())) return 'Setiap pilihan harus memiliki id dan teks.';
+    if (!question.options.some((option) => option.id === question.answer)) return 'Jawaban benar harus cocok dengan salah satu pilihan.';
+  }
+  if (question.type === 'fill' && (!Array.isArray(question.acceptedAnswers) || !question.acceptedAnswers.some((answer) => typeof answer === 'string' && answer.trim()))) {
+    return 'Isian membutuhkan minimal satu acceptedAnswer.';
+  }
+  return '';
+}
+
+function collectQuestion() {
+  const values = formValues();
+  const question = {
+    id: editId || `custom-${Date.now().toString(36)}`,
+    jenjang: values.jenjang,
+    mapel: values.mapel.trim(),
+    type: values.type,
+    points: Number(values.points),
+    question: values.question.trim(),
+    ...(safeImagePath(values.image.trim()) ? { image: values.image.trim() } : {}),
+    hint: values.hint.trim(),
+    explanation: values.explanation.trim(),
+  };
+  if (question.type === 'mcq') {
+    question.options = ['A', 'B', 'C', 'D']
+      .map((id) => ({ id, text: String(values[`option${id}`] ?? '').trim() }))
+      .filter((option) => option.text);
+    question.answer = values.answer;
+  } else {
+    question.acceptedAnswers = values.acceptedAnswers.split('|').map((answer) => answer.trim()).filter(Boolean);
+  }
+  return question;
+}
+
+function appendImage(parent, path, alt) {
+  const safePath = safeImagePath(path);
+  if (!safePath) return;
+  const image = document.createElement('img');
+  image.src = safePath;
+  image.alt = alt;
+  image.addEventListener('error', () => image.remove(), { once: true });
+  parent.append(image);
+}
+
+function updatePreview() {
+  const question = collectQuestion();
+  preview.replaceChildren();
+  const meta = node('span', `${question.jenjang} · ${question.mapel} · ${question.type === 'mcq' ? 'Pilihan ganda' : 'Isian'}`, 'meta-tag');
+  preview.append(meta, node('h2', question.question || 'Pertanyaanmu akan tampil di sini.'));
+  appendImage(preview, question.image, 'Ilustrasi untuk pratinjau soal');
+  if (question.type === 'mcq') {
+    const options = node('p', question.options.map((option) => `${option.id}. ${option.text || '…'}`).join('  ·  '));
+    preview.append(options);
+  } else {
+    preview.append(node('p', `Jawaban: ${question.acceptedAnswers.join(' / ') || '…'}`));
+  }
+  preview.append(node('p', `Pembahasan: ${question.explanation || 'Pembahasan lengkap akan muncul di sini.'}`));
+}
+
+function renderCustomQuestions() {
+  const questions = storage.getState().customQuestions;
+  customList.replaceChildren();
+  countLabel.textContent = `${questions.length} soal`;
+  if (!questions.length) {
+    customList.append(node('p', 'Soal buatanmu akan tersimpan di sini.', 'empty-state'));
+    return;
+  }
+  for (const question of questions) {
+    const row = node('div', undefined, 'custom-question-row');
+    const summary = node('p', `${question.jenjang} · ${question.mapel} — ${question.question}`);
+    const actions = node('div');
+    const edit = node('button', 'Edit', 'text-button');
+    edit.type = 'button';
+    edit.addEventListener('click', () => loadQuestion(question));
+    const remove = node('button', 'Hapus', 'delete-question');
+    remove.type = 'button';
+    remove.addEventListener('click', () => {
+      storage.deleteCustomQuestion(question.id);
+      renderCustomQuestions();
+      document.dispatchEvent(new CustomEvent('andar-quiz:questions-updated'));
+    });
+    actions.append(edit, remove);
+    row.append(summary, actions);
+    customList.append(row);
+  }
+}
+
+function loadQuestion(question) {
+  editId = question.id;
+  form.elements.jenjang.value = question.jenjang;
+  form.elements.mapel.value = question.mapel;
+  form.elements.type.value = question.type;
+  form.elements.points.value = question.points;
+  form.elements.question.value = question.question;
+  form.elements.image.value = question.image ?? '';
+  form.elements.hint.value = question.hint;
+  form.elements.explanation.value = question.explanation;
+  if (question.type === 'mcq') {
+    for (const id of ['A', 'B', 'C', 'D']) form.elements[`option${id}`].value = question.options.find((option) => option.id === id)?.text ?? '';
+    form.elements.answer.value = question.answer;
+  } else {
+    form.elements.acceptedAnswers.value = question.acceptedAnswers.join(' | ');
+  }
+  document.querySelector('#builder-type').dispatchEvent(new Event('change'));
+  document.querySelector('#builder-title').scrollIntoView({ behavior: 'smooth' });
+  updatePreview();
+}
+
+document.querySelector('#builder-type').addEventListener('change', (event) => {
+  const isMcq = event.target.value === 'mcq';
+  mcqFields.hidden = !isMcq;
+  fillField.hidden = isMcq;
+  updatePreview();
+});
+form.addEventListener('input', updatePreview);
+form.addEventListener('change', updatePreview);
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const question = collectQuestion();
+  const message = validateQuestion(question);
+  errorMessage.textContent = message;
+  if (message) return;
+  storage.saveCustomQuestion(question);
+  document.dispatchEvent(new CustomEvent('andar-quiz:questions-updated'));
+  errorMessage.textContent = '';
+  editId = '';
+  form.reset();
+  form.elements.points.value = '10';
+  form.elements.jenjang.value = 'SD';
+  document.querySelector('#builder-type').dispatchEvent(new Event('change'));
+  renderCustomQuestions();
+  updatePreview();
+  document.dispatchEvent(new CustomEvent('andar-quiz:toast', { detail: 'Soal berhasil disimpan.' }));
+});
+document.querySelector('#export-questions').addEventListener('click', () => {
+  const data = JSON.stringify(storage.getState().customQuestions, null, 2);
+  const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'andar-quiz-questions.json';
+  link.click();
+  URL.revokeObjectURL(url);
+});
+document.querySelector('#import-questions').addEventListener('change', async (event) => {
+  const [file] = event.target.files;
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const questions = Array.isArray(parsed) ? parsed : [parsed];
+    if (!questions.length) throw new Error('File JSON tidak berisi soal.');
+    const invalid = questions.map(validateQuestion).find(Boolean);
+    if (invalid) throw new Error(invalid);
+    storage.importCustomQuestions(questions);
+    renderCustomQuestions();
+    document.dispatchEvent(new CustomEvent('andar-quiz:questions-updated'));
+    document.dispatchEvent(new CustomEvent('andar-quiz:toast', { detail: `${questions.length} soal berhasil diimpor.` }));
+  } catch (error) {
+    errorMessage.textContent = `Import gagal: ${error.message}`;
+  } finally {
+    event.target.value = '';
+  }
+});
+
+renderCustomQuestions();
+updatePreview();

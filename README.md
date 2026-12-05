@@ -1,1 +1,65 @@
 # andar-quiz
+
+**andar-quiz** adalah aplikasi kuis edukasi interaktif untuk SD, SMP, dan SMA. Kredit developer: **ANDAR**. Aplikasi hanya memakai HTML, CSS, ES modules, JSON, dan `localStorage`; tidak ada backend, akun, atau build step. Bank soal dan ilustrasi menjadi file statis yang dapat disajikan GitHub Pages.
+
+Repository: [andarmax/andar-quiz](https://github.com/andarmax/andar-quiz)
+
+## Menjalankan secara lokal
+
+Karena browser memblokir `fetch()` JSON dari halaman `file://`, jalankan server HTTP statis dari folder proyek. Contoh dengan Python:
+
+```bash
+python3 -m http.server 8000
+```
+
+Buka `http://localhost:8000`. Tidak ada dependensi npm yang perlu dipasang. Progres, poin, tema, mistake bank, unlockables, dan soal kustom tersimpan pada browser/perangkat yang digunakan.
+
+## Fitur
+
+- Latihan pilihan ganda dan isian untuk tiga jenjang, dengan filter jenjang/mapel/tipe, hint, pembahasan, poin, streak, dan mode tantangan 45 detik.
+- Hadiah diberikan hanya untuk jawaban benar pertama per ID soal; pengulangan dan retry tidak menghasilkan poin lagi.
+- Toko tema, petunjuk sekali pakai, dan akses untuk mencoba ulang soal pada mistake bank.
+- Question Builder mendukung live preview, edit/hapus, validasi, impor/ekspor JSON, dan penyimpanan lokal.
+- Tema terang, malam, samudra, dan senja; tema samudra/senja/malam dibuka memakai poin.
+- Konten dinamis dibuat lewat DOM API (`createElement`/`textContent`); gambar kustom dibatasi pada path lokal di `assets/images/`.
+
+## Menambah bank soal
+
+Simpan array JSON di `data/questions-sd.json`, `data/questions-smp.json`, atau `data/questions-sma.json`. Setiap ID harus unik lintas semua bank.
+
+Contoh soal isian:
+
+```json
+{
+  "id": "smp-mat-001",
+  "jenjang": "SMP",
+  "mapel": "Matematika",
+  "type": "fill",
+  "points": 20,
+  "question": "Jika luas persegi adalah 144 cm², berapa panjang sisinya (dalam cm)?",
+  "image": "assets/images/smp/persegi.svg",
+  "acceptedAnswers": ["12", "12 cm"],
+  "hint": "Cari bilangan yang jika dikalikan dirinya sendiri hasilnya 144.",
+  "explanation": "Luas persegi = sisi × sisi. Karena 12 × 12 = 144, panjang sisinya adalah 12 cm."
+}
+```
+
+Soal `mcq` menggunakan `options` berupa array `{ "id": "A", "text": "..." }` dan `answer` yang sama dengan salah satu ID pilihan. Isian memakai array `acceptedAnswers`. `hint` dan `explanation` wajib diisi; `image`/`explanationImage` opsional dan harus menunjuk gambar lokal yang tersedia. Untuk soal kustom, gunakan Question Builder agar data tervalidasi sebelum disimpan.
+
+## Deploy ke GitHub Pages
+
+1. Push semua file proyek ke branch utama pada `andarmax/andar-quiz`.
+2. Pada repository GitHub, buka **Settings → Pages**.
+3. Di bagian build/deployment, pilih **Deploy from a branch**, pilih branch utama dan folder **/(root)**, lalu simpan.
+4. Tunggu workflow validasi JSON dan proses Pages selesai; URL situs akan muncul di halaman Pages.
+
+`index.html` berada di root dan `.nojekyll` menonaktifkan pemrosesan Jekyll. Gunakan HTTPS Pages; aplikasi tidak mengirim jawaban atau progres ke server.
+
+## Agen, skill, dan validasi
+
+- Instruksi repository ada di `.github/copilot-instructions.md`.
+- Agen khusus ada di `.github/agents/`: `quiz-architect`, `frontend-builder`, `curriculum-author`, dan `qa-reviewer`.
+- Skill penulisan bank soal, ekonomi poin, dan pemeriksaan aset/JSON ada di `.github/skills/`.
+- `.github/workflows/validate-json.yml` memvalidasi setiap file JSON pada setiap `push` dan `pull_request`.
+
+Sebelum rilis, periksa juga ID duplikat, semua referensi gambar, hasil hitung dan pembahasan, jalur aman untuk konten dinamis, serta tampilan desktop/ponsel.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+  <rect width="240" height="140" rx="18" fill="#eaf7f2"/>
+  <circle cx="120" cy="66" r="43" fill="#fff" stroke="#59b99b" stroke-width="5"/>
+  <path d="M120 39v28l21 13" fill="none" stroke="#3b9c80" stroke-width="5" stroke-linecap="round"/>
+  <text x="120" y="128" text-anchor="middle" fill="#497e70" font-family="sans-serif" font-size="15">Jam menunjukkan 3.00</text>
+</svg>

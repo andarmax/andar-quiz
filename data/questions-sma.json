@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sma-mat-001",
+    "jenjang": "SMA",
+    "mapel": "Matematika",
+    "type": "mcq",
+    "points": 25,
+    "question": "Diketahui f(x) = 2x + 3. Berapakah nilai f(4)?",
+    "image": "assets/images/sma/fungsi.svg",
+    "options": [
+      { "id": "A", "text": "8" },
+      { "id": "B", "text": "10" },
+      { "id": "C", "text": "11" },
+      { "id": "D", "text": "14" }
+    ],
+    "answer": "C",
+    "hint": "Ganti setiap x pada rumus dengan angka 4.",
+    "explanation": "Substitusikan x = 4 ke fungsi: f(4) = 2(4) + 3 = 8 + 3 = 11."
+  },
+  {
+    "id": "sma-mat-002",
+    "jenjang": "SMA",
+    "mapel": "Matematika",
+    "type": "fill",
+    "points": 25,
+    "question": "Lingkaran memiliki jari-jari 7 cm. Berapa luasnya? Gunakan π = 22/7.",
+    "image": "assets/images/sma/lingkaran.svg",
+    "acceptedAnswers": ["154", "154 cm2", "154 cm²"],
+    "hint": "Gunakan rumus luas lingkaran π × r × r.",
+    "explanation": "Luas lingkaran = πr². Dengan π = 22/7 dan r = 7, luasnya = 22/7 × 7 × 7 = 154 cm²."
+  },
+  {
+    "id": "sma-kimia-001",
+    "jenjang": "SMA",
+    "mapel": "Kimia",
+    "type": "fill",
+    "points": 22,
+    "question": "Berapa jumlah atom hidrogen dalam satu molekul air?",
+    "image": "assets/images/sma/kimia.svg",
+    "acceptedAnswers": ["2", "dua", "2 atom", "dua atom"],
+    "hint": "Perhatikan angka kecil setelah lambang H pada rumus H₂O.",
+    "explanation": "Rumus air adalah H₂O. Angka kecil 2 setelah H menunjukkan ada dua atom hidrogen, sedangkan O tanpa angka berarti satu atom oksigen."
+  }
+]

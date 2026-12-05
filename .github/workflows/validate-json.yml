@@ -1,0 +1,43 @@
+name: Validate JSON
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate every JSON file
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          files = sorted(Path(".").rglob("*.json"))
+          if not files:
+              raise SystemExit("No JSON files found.")
+
+          failed = False
+          for path in files:
+              try:
+                  with path.open(encoding="utf-8") as source:
+                      json.load(source)
+                  print(f"OK: {path}")
+              except (OSError, UnicodeError, json.JSONDecodeError) as error:
+                  failed = True
+                  print(f"INVALID: {path}: {error}")
+
+          if failed:
+              raise SystemExit(1)
+          print(f"Validated {len(files)} JSON file(s).")
+          PY
