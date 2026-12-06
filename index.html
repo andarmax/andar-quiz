@@ -7,7 +7,7 @@
     <meta name="description" content="andar-quiz: kuis belajar interaktif SD, SMP, dan SMA. Kumpulkan poin dan pahami pembahasannya.">
     <title>andar-quiz — Belajar, Coba, Paham</title>
     <link rel="icon" href="./assets/images/brand-mark.svg" type="image/svg+xml">
-    <link rel="manifest" href="./manifest.json">
+    <link rel="manifest" href="./manifest.webmanifest">
     <link rel="apple-touch-icon" href="./assets/icons/icon-192.svg">
     <link rel="stylesheet" href="./css/styles.css">
   </head>
@@ -79,6 +79,9 @@
               <label>Tipe soal
                 <select id="filter-type"><option value="all">Semua tipe</option><option value="mcq">Pilihan ganda</option><option value="fill">Isian</option></select>
               </label>
+              <label>Jumlah soal
+                <select id="session-length"><option value="5">5 soal</option><option value="10">10 soal</option><option value="all" selected>Semua</option></select>
+              </label>
             </form>
 
             <article id="question-card" class="question-card" aria-live="polite">
@@ -93,6 +96,9 @@
               <p>Jumlah soal yang sudah dijawab benar.</p>
               <div class="progress-track"><span id="progress-bar"></span></div>
               <div class="progress-label"><span id="progress-caption">0 soal dipahami</span><span id="progress-percent">0%</span></div>
+              <div class="progress-record"><span>Rekor streak</span><strong id="best-streak">0</strong></div>
+              <p id="offline-status" class="offline-status" role="status" aria-live="polite">Memeriksa dukungan offline…</p>
+              <button id="install-app" class="button button-secondary install-button" type="button" hidden>Pasang aplikasi</button>
             </section>
             <section class="side-card tip-card">
               <div class="side-card-heading"><span class="side-icon icon-yellow" aria-hidden="true">i</span><span class="eyebrow">PETUNJUK</span></div>
@@ -159,6 +165,8 @@
             <div class="builder-actions">
               <button class="button button-primary" type="submit">Simpan soal</button>
               <button class="button button-secondary" id="export-questions" type="button">Export JSON</button>
+              <button class="button button-secondary" id="download-template" type="button">Unduh template JSON</button>
+              <button class="button button-secondary" id="share-questions" type="button">Salin tautan soal</button>
               <label class="button button-secondary import-button">Import JSON<input id="import-questions" type="file" accept="application/json,.json"></label>
             </div>
           </form>
@@ -175,6 +183,10 @@
           <section aria-labelledby="summary-breakdown-title">
             <h2 id="summary-breakdown-title">Performa per pelajaran</h2>
             <div id="summary-breakdown" class="summary-breakdown"></div>
+          </section>
+          <section class="recent-sessions" aria-labelledby="recent-sessions-title">
+            <h2 id="recent-sessions-title">5 sesi terakhir</h2>
+            <ol id="session-history-list" class="session-history-list"></ol>
           </section>
           <div class="summary-actions">
             <button id="retry-wrong" class="button button-primary" type="button">Ulangi soal yang salah</button>

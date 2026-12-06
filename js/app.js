@@ -2,7 +2,7 @@ import { storage } from './storage.js';
 import { QuizEngine } from './quiz-engine.js';
 import { catalog, buy, canRetry } from './unlockables.js';
 import { sound } from './sound.js';
-import './builder.js';
+import { decodeSharedQuestions } from './builder.js';
 
 const questionCard = document.querySelector('#question-card');
 const pointsTotal = document.querySelector('#points-total');
@@ -16,12 +16,68 @@ let selectedAnswer = '';
 let timerHandle = null;
 let toastHandle = null;
 let latestSummary = null;
+let deferredInstallPrompt = null;
 
 function el(tag, text, className) {
   const element = document.createElement(tag);
   if (text !== undefined) element.textContent = text;
   if (className) element.className = className;
   return element;
+}
+
+function createShopIcon(item) {
+  const wrapper = el('div', undefined, 'shop-icon');
+  const shapes = {
+    waves: [
+      ['path', { d: 'M3 9c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 7.5 0M3 16c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 7.5 0', fill: 'none' }],
+    ],
+    sunset: [
+      ['path', { d: 'M4 19h16M6 17a6 6 0 0 1 12 0M12 4v3M5.8 8l2.1 2.1M18.2 8l-2.1 2.1', fill: 'none' }],
+    ],
+    moon: [
+      ['path', { d: 'M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5Z', fill: 'none' }],
+      ['path', { d: 'M17.5 4v3M16 5.5h3M21 10v2M20 11h2', fill: 'none' }],
+    ],
+    grid: [
+      ['path', { d: 'M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16', fill: 'none' }],
+    ],
+    board: [
+      ['rect', { x: '4', y: '4', width: '16', height: '12', rx: '1.5', fill: 'none' }],
+      ['path', { d: 'M8 21h8M10 16v5M14 16v5M7 12l3-3 2 2 4-4', fill: 'none' }],
+    ],
+  };
+  const themeShape = item.kind === 'theme' ? shapes[item.icon] : null;
+  if (themeShape) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    for (const [tag, attributes] of themeShape) {
+      const shape = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [name, value] of Object.entries(attributes)) shape.setAttribute(name, value);
+      shape.setAttribute('stroke', 'currentColor');
+      shape.setAttribute('stroke-width', '1.7');
+      shape.setAttribute('stroke-linecap', 'round');
+      shape.setAttribute('stroke-linejoin', 'round');
+      svg.append(shape);
+    }
+    wrapper.append(svg);
+  } else if (item.id === 'mistake-retry') {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M20 7v5h-5M20 12a8 8 0 1 1-2.34-5.66L20 9');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    path.setAttribute('stroke-width', '1.8');
+    svg.append(path);
+    wrapper.append(svg);
+  } else {
+    wrapper.textContent = item.icon;
+  }
+  return wrapper;
 }
 
 function safeImagePath(value) {
@@ -48,6 +104,25 @@ function notify(message) {
   toast.classList.add('is-visible');
   window.clearTimeout(toastHandle);
   toastHandle = window.setTimeout(() => toast.classList.remove('is-visible'), 2800);
+}
+
+function handleSharedQuestions() {
+  const url = new URL(window.location.href);
+  const token = url.searchParams.get('soal');
+  if (!token) return;
+  url.searchParams.delete('soal');
+  window.history.replaceState(null, '', url);
+  try {
+    const questions = decodeSharedQuestions(token);
+    if (!window.confirm(`Tautan ini berisi ${questions.length} soal. Impor ke penyimpanan lokal?`)) {
+      notify('Impor paket soal dibatalkan.');
+      return;
+    }
+    const imported = storage.importCustomQuestions(questions);
+    notify(`${imported} soal berhasil ditambahkan ke Pembuat soal.`);
+  } catch (error) {
+    notify(`Tautan soal tidak valid: ${error.message}`);
+  }
 }
 
 document.addEventListener('andar-quiz:toast', (event) => notify(event.detail));
@@ -92,6 +167,7 @@ function updateStats(pointsEarned = 0) {
     window.setTimeout(() => reward.remove(), 850);
   }
   solvedTotal.textContent = String(state.correctIds.length);
+  document.querySelector('#best-streak').textContent = String(state.highestStreak);
   const hintStock = state.unlocked.includes('hint-pack') ? 1 : 0;
   document.querySelector('#hint-stock').textContent = String(hintStock);
   document.querySelector('#hint-shop-link').hidden = hintStock > 0;
@@ -133,6 +209,7 @@ function renderQuestion() {
     for (const option of question.options) {
       const choice = el('button', undefined, 'answer-choice');
       choice.type = 'button';
+      choice.dataset.optionId = option.id;
       const correctId = question.answer ?? question.options[question.correctIndex]?.id;
       choice.dataset.correct = String(option.id === correctId);
       choice.setAttribute('aria-pressed', 'false');
@@ -220,7 +297,12 @@ function presentResult(result) {
 }
 
 function submitAnswer() {
-  presentResult(engine.submit(selectedAnswer));
+  const result = engine.submit(selectedAnswer);
+  if (!result.question) {
+    notify(result.feedback);
+    return;
+  }
+  presentResult(result);
 }
 
 function renderSessionSummary(summary) {
@@ -253,9 +335,33 @@ function renderSessionSummary(summary) {
     );
     breakdown.append(row);
   }
+  renderSessionHistory();
   document.querySelector('#retry-wrong').disabled = summary.wrongIds.length === 0;
   navigate('summary');
   sound.play('session');
+}
+
+function renderSessionHistory() {
+  const list = document.querySelector('#session-history-list');
+  const history = storage.getState().sessionHistory;
+  list.replaceChildren();
+  if (!history.length) {
+    list.append(el('li', 'Sesi yang selesai akan tercatat di sini.', 'empty-state'));
+    return;
+  }
+  for (const session of history) {
+    const row = el('li', undefined, 'session-history-row');
+    const date = document.createElement('time');
+    date.dateTime = session.date;
+    date.textContent = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short' }).format(new Date(session.date));
+    row.append(
+      date,
+      el('strong', `${session.correct}/${session.total} benar`),
+      el('span', `${session.accuracy}%`),
+      el('span', `${session.points} poin`),
+    );
+    list.append(row);
+  }
 }
 
 function renderShop() {
@@ -264,22 +370,7 @@ function renderShop() {
   for (const item of catalog) {
     const card = el('article', undefined, 'shop-item');
     card.dataset.itemId = item.id;
-    const icon = el('div', item.id === 'mistake-retry' ? undefined : item.icon, 'shop-icon');
-    if (item.id === 'mistake-retry') {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('aria-hidden', 'true');
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', 'M20 7v5h-5M20 12a8 8 0 1 1-2.34-5.66L20 9');
-      path.setAttribute('fill', 'none');
-      path.setAttribute('stroke', 'currentColor');
-      path.setAttribute('stroke-linecap', 'round');
-      path.setAttribute('stroke-linejoin', 'round');
-      path.setAttribute('stroke-width', '1.8');
-      svg.append(path);
-      icon.append(svg);
-    }
-    card.append(icon, el('h2', item.name), el('p', item.description));
+    card.append(createShopIcon(item), el('h2', item.name), el('p', item.description));
     const footer = el('div', undefined, 'shop-price');
     footer.append(el('span', `${item.price} poin`));
     const unlocked = storage.isUnlocked(item.id);
@@ -403,6 +494,7 @@ async function loadQuestions() {
 
 try {
   allQuestions = await loadQuestions();
+  handleSharedQuestions();
   const saved = storage.getState();
   allQuestions = [...allQuestions, ...saved.customQuestions];
   engine = new QuizEngine(allQuestions);
@@ -421,7 +513,7 @@ for (const button of document.querySelectorAll('[data-view]')) {
     if (button.dataset.view === 'quiz') startTimer();
   });
 }
-document.querySelector('#quiz-filters').addEventListener('change', () => {
+document.querySelector('#quiz-filters').addEventListener('change', (event) => {
   window.clearInterval(timerHandle);
   const previous = engine.sessionSummary();
   const hasAnswers = previous.totalAnswers > 0;
@@ -429,11 +521,15 @@ document.querySelector('#quiz-filters').addEventListener('change', () => {
     previous.complete = true;
     engine.endSession();
   }
-  engine.setFilters({
-    jenjang: document.querySelector('#filter-grade').value,
-    mapel: document.querySelector('#filter-subject').value,
-    type: document.querySelector('#filter-type').value,
-  });
+  if (event.target.id === 'session-length') {
+    engine.setSessionLength(event.target.value);
+  } else {
+    engine.setFilters({
+      jenjang: document.querySelector('#filter-grade').value,
+      mapel: document.querySelector('#filter-subject').value,
+      type: document.querySelector('#filter-type').value,
+    });
+  }
   if (hasAnswers) renderSessionSummary(previous);
   else {
     renderQuestion();
@@ -460,6 +556,35 @@ document.querySelector('#result-next').addEventListener('click', () => {
 });
 resultDialog.addEventListener('cancel', (event) => {
   event.preventDefault();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (resultDialog.open) {
+    if (event.key === 'Enter' || event.key === 'Escape') {
+      event.preventDefault();
+      document.querySelector('#result-next').click();
+    }
+    return;
+  }
+  if (document.querySelector('#view-quiz').hidden || !engine) return;
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+  if (event.key === 'Enter') {
+    if (target?.closest('button:not(.answer-choice), a, [role="button"]')) return;
+    event.preventDefault();
+    submitAnswer();
+    return;
+  }
+  if (engine.getCurrent()?.type !== 'mcq' || !/^[1-4a-d]$/i.test(event.key)) return;
+  if (target?.closest('button:not(.answer-choice), a, [role="button"]')) return;
+  const index = /^[1-4]$/.test(event.key) ? Number(event.key) - 1 : event.key.toUpperCase().charCodeAt(0) - 65;
+  const option = engine.getCurrent().options[index];
+  if (!option) return;
+  const choice = [...questionCard.querySelectorAll('.answer-choice')]
+    .find((button) => button.dataset.optionId === option.id);
+  if (!choice) return;
+  event.preventDefault();
+  choice.click();
 });
 
 function updateSoundToggle() {
@@ -555,8 +680,73 @@ document.querySelector('#import-progress').addEventListener('change', async (eve
   }
 });
 
+async function updateOfflineStatus() {
+  const status = document.querySelector('#offline-status');
+  if (!navigator.onLine) {
+    status.textContent = 'Offline';
+    status.dataset.state = 'offline';
+    return;
+  }
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) {
+    status.textContent = 'Mode offline belum tersedia';
+    status.dataset.state = 'unavailable';
+    return;
+  }
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!navigator.onLine) {
+      status.textContent = 'Offline';
+      status.dataset.state = 'offline';
+      return;
+    }
+    const ready = Boolean(registration?.active);
+    status.textContent = ready ? 'Mode offline siap' : 'Mode offline disiapkan…';
+    status.dataset.state = ready ? 'ready' : 'pending';
+  } catch (error) {
+    status.textContent = 'Mode offline belum siap';
+    status.dataset.state = 'unavailable';
+    console.error('Status dukungan offline tidak dapat diperiksa.', error);
+  }
+}
+
+window.addEventListener('online', updateOfflineStatus);
+window.addEventListener('offline', updateOfflineStatus);
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  document.querySelector('#install-app').hidden = false;
+});
+
+document.querySelector('#install-app').addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  try {
+    await deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    notify(outcome === 'accepted' ? 'Aplikasi siap dipasang.' : 'Pemasangan aplikasi dibatalkan.');
+  } catch (error) {
+    notify(`Dialog pemasangan tidak dapat dibuka: ${error.message}`);
+  } finally {
+    deferredInstallPrompt = null;
+    document.querySelector('#install-app').hidden = true;
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  document.querySelector('#install-app').hidden = true;
+  notify('andar-quiz berhasil dipasang.');
+});
+
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  navigator.serviceWorker.getRegistration('./')
+  navigator.serviceWorker.addEventListener('controllerchange', updateOfflineStatus);
+  navigator.serviceWorker.getRegistration()
     .then((registration) => registration ?? navigator.serviceWorker.register('./sw.js', { scope: './' }))
-    .catch((error) => console.error('Service Worker tidak dapat didaftarkan.', error));
+    .then(updateOfflineStatus)
+    .catch((error) => {
+      console.error('Service Worker tidak dapat didaftarkan.', error);
+      updateOfflineStatus();
+    });
+} else {
+  updateOfflineStatus();
 }

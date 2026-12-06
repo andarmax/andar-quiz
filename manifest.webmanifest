@@ -1,0 +1,24 @@
+{
+  "name": "andar-quiz",
+  "short_name": "andar-quiz",
+  "description": "Kuis belajar interaktif SD, SMP, dan SMA.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#FAF7F0",
+  "background_color": "#FAF7F0",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

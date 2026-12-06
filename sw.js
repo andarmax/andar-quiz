@@ -1,4 +1,4 @@
-const CACHE_NAME = 'andar-quiz-shell-v11';
+const CACHE_NAME = 'andar-quiz-shell-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,7 @@ const CORE_ASSETS = [
   './data/questions-sd.json',
   './data/questions-smp.json',
   './data/questions-sma.json',
-  './manifest.json',
+  './manifest.webmanifest',
   './assets/icons/icon-192.svg',
   './assets/icons/icon-512.svg',
   './assets/images/brand-mark.svg',

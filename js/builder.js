@@ -53,6 +53,26 @@ export function validateQuestion(question) {
   return '';
 }
 
+export function decodeSharedQuestions(token) {
+  if (typeof token !== 'string' || !token || token.length > 20000 || !/^[A-Za-z0-9_-]+$/.test(token)) {
+    throw new Error('Tautan soal rusak atau terlalu panjang.');
+  }
+  const base64 = token.replace(/-/g, '+').replace(/_/g, '/');
+  const binary = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '='));
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  const parsed = JSON.parse(new TextDecoder().decode(bytes));
+  const questions = Array.isArray(parsed) ? parsed : [parsed];
+  if (!questions.length || questions.length > 50) throw new Error('Paket harus berisi 1–50 soal.');
+  const ids = new Set();
+  for (const question of questions) {
+    const invalid = validateQuestion(question);
+    if (invalid) throw new Error(invalid);
+    if (ids.has(question.id)) throw new Error('Paket memuat ID soal yang berulang.');
+    ids.add(question.id);
+  }
+  return questions;
+}
+
 function collectQuestion() {
   const values = formValues();
   const question = {
@@ -221,6 +241,69 @@ document.querySelector('#export-questions').addEventListener('click', () => {
   link.download = 'andar-quiz-questions.json';
   link.click();
   URL.revokeObjectURL(url);
+});
+document.querySelector('#download-template').addEventListener('click', () => {
+  const template = [
+    {
+      id: 'template-mcq-001',
+      jenjang: 'SD',
+      mapel: 'Matematika',
+      type: 'mcq',
+      points: 10,
+      question: 'Berapakah hasil 6 × 4?',
+      options: [
+        { id: 'A', text: '20' },
+        { id: 'B', text: '24' },
+        { id: 'C', text: '28' },
+        { id: 'D', text: '30' },
+      ],
+      answer: 'B',
+      correctIndex: 1,
+      hint: 'Kalikan 6 dengan 4.',
+      explanation: '6 × 4 = 24.',
+    },
+    {
+      id: 'template-fill-001',
+      jenjang: 'SD',
+      mapel: 'Matematika',
+      type: 'fill',
+      points: 20,
+      question: 'Berapa sentimeter dalam 1 meter?',
+      acceptedAnswers: ['100', '100 cm', '100 sentimeter'],
+      hint: 'Satu meter sama dengan seratus sentimeter.',
+      explanation: '1 meter = 100 sentimeter.',
+    },
+  ];
+  const url = URL.createObjectURL(new Blob([JSON.stringify(template, null, 2)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'andar-quiz-template.json';
+  link.click();
+  URL.revokeObjectURL(url);
+});
+document.querySelector('#share-questions').addEventListener('click', async () => {
+  const questions = storage.getState().customQuestions;
+  if (!questions.length) {
+    errorMessage.textContent = 'Simpan atau impor soal kustom sebelum membuat tautan.';
+    return;
+  }
+  try {
+    const bytes = new TextEncoder().encode(JSON.stringify(questions));
+    let binary = '';
+    for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+    }
+    const token = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    const url = new URL(window.location.href);
+    url.searchParams.set('soal', token);
+    if (url.href.length > 20000) throw new Error('Paket terlalu besar untuk dibagikan lewat tautan.');
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard tidak tersedia di browser ini.');
+    await navigator.clipboard.writeText(url.href);
+    errorMessage.textContent = '';
+    document.dispatchEvent(new CustomEvent('andar-quiz:toast', { detail: 'Tautan paket soal disalin ke clipboard.' }));
+  } catch (error) {
+    errorMessage.textContent = `Tautan soal tidak dapat disalin: ${error.message}`;
+  }
 });
 document.querySelector('#import-questions').addEventListener('change', async (event) => {
   const [file] = event.target.files;

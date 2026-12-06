@@ -10,6 +10,7 @@ export class QuizEngine {
     this.streak = 0;
     this.challengeMode = false;
     this.challengeSeconds = 45;
+    this.sessionLength = 'all';
     this.startedAt = Date.now();
     this.hintShown = false;
     this.session = null;
@@ -24,6 +25,13 @@ export class QuizEngine {
   setFilters(filters) {
     this.filters = { ...this.filters, ...filters };
     this.beginSession();
+  }
+
+  setSessionLength(length) {
+    if (length !== 'all' && ![5, 10].includes(Number(length))) return false;
+    this.sessionLength = length === 'all' ? 'all' : Number(length);
+    this.beginSession();
+    return true;
   }
 
   getPool() {
@@ -53,15 +61,18 @@ export class QuizEngine {
   }
 
   beginSession(questionIds, ignoreFilters = false) {
+    this.saveSessionHistory();
     const available = this.questions.filter((question) =>
       (ignoreFilters || this.filters.jenjang === 'all' || question.jenjang === this.filters.jenjang)
       && (ignoreFilters || this.filters.mapel === 'all' || question.mapel === this.filters.mapel)
       && (ignoreFilters || this.filters.type === 'all' || question.type === this.filters.type)
       && (!questionIds || questionIds.includes(question.id)),
     );
+    const limit = this.sessionLength === 'all' ? available.length : this.sessionLength;
+    const selected = available.slice(0, limit);
     this.session = {
       startedAt: new Date().toISOString(),
-      questionIds: available.map((question) => question.id),
+      questionIds: selected.map((question) => question.id),
       attemptedIds: new Set(),
       answers: [],
       correct: 0,
@@ -70,6 +81,7 @@ export class QuizEngine {
       streak: 0,
       highestStreak: 0,
       finished: false,
+      savedToHistory: false,
     };
     this.streak = 0;
     this.current = available[0] ?? null;
@@ -84,7 +96,10 @@ export class QuizEngine {
     const result = evaluateAnswer(question, answer);
     if (!result.correct && !answer) return result;
     const { firstCorrect } = storage.recordAnswer(question, answer, result.correct);
-    if (result.correct) this.streak += 1;
+    if (result.correct) {
+      this.streak += 1;
+      storage.recordHighestStreak(this.streak);
+    }
     else this.streak = 0;
     const isCustom = question.id.startsWith('custom-');
     const earned = result.correct && firstCorrect && !isCustom
@@ -109,14 +124,23 @@ export class QuizEngine {
     }
     this.session.pointsEarned += earned;
     const sessionComplete = this.session.attemptedIds.size >= this.session.questionIds.length;
-    if (sessionComplete) this.session.finished = true;
+    if (sessionComplete) {
+      this.session.finished = true;
+      this.saveSessionHistory();
+    }
     return { ...result, earned, firstCorrect, customQuestion: isCustom, question, sessionComplete };
   }
 
   endSession() {
     if (!this.session) return null;
     this.session.finished = true;
+    this.saveSessionHistory();
     return this.sessionSummary();
+  }
+
+  saveSessionHistory() {
+    if (!this.session?.answers.length || this.session.savedToHistory) return;
+    this.session.savedToHistory = storage.recordSession(this.sessionSummary(), this.session.startedAt);
   }
 
   sessionSummary() {

@@ -9,6 +9,8 @@ function freshState() {
     correctIds: [],
     rewardedIds: [],
     mistakes: [],
+    highestStreak: 0,
+    sessionHistory: [],
     unlocked: [],
     theme: 'default',
     soundEnabled: true,
@@ -59,6 +61,15 @@ function readState() {
       correctIds: [...new Set(savedCorrectIds.filter((id) => typeof id === 'string'))],
       rewardedIds: Array.isArray(saved.rewardedIds) ? saved.rewardedIds.filter((id) => typeof id === 'string') : [],
       mistakes: Array.isArray(saved.mistakes) ? saved.mistakes.filter((item) => item && typeof item.id === 'string') : [],
+      highestStreak: Number.isInteger(saved.highestStreak) && saved.highestStreak >= 0 ? saved.highestStreak : 0,
+      sessionHistory: Array.isArray(saved.sessionHistory)
+        ? saved.sessionHistory.filter((item) => item && typeof item.date === 'string'
+          && Number.isFinite(Date.parse(item.date))
+          && Number.isInteger(item.correct) && item.correct >= 0
+          && Number.isInteger(item.total) && item.total >= item.correct
+          && Number.isInteger(item.accuracy) && item.accuracy >= 0 && item.accuracy <= 100
+          && Number.isInteger(item.points) && item.points >= 0).slice(0, 5)
+        : [],
       unlocked: Array.isArray(saved.unlocked) ? saved.unlocked.filter((id) => typeof id === 'string') : [],
       theme: THEMES.has(saved.theme) ? saved.theme : 'default',
       soundEnabled: typeof saved.soundEnabled === 'boolean' ? saved.soundEnabled : true,
@@ -113,6 +124,37 @@ export const storage = {
     persist();
     return { firstCorrect: correct && !alreadyRewarded };
   },
+  recordHighestStreak(streak) {
+    if (!Number.isInteger(streak) || streak < 0) return false;
+    if (streak <= state.highestStreak) return true;
+    const previousBest = state.highestStreak;
+    state.highestStreak = streak;
+    if (persist()) return true;
+    state.highestStreak = previousBest;
+    return false;
+  },
+  recordSession(summary, startedAt) {
+    if (!summary || !Number.isInteger(summary.highestStreak) || summary.highestStreak < 0
+      || !Number.isInteger(summary.correct) || summary.correct < 0
+      || !Number.isInteger(summary.totalAnswers) || summary.totalAnswers < summary.correct
+      || !Number.isInteger(summary.accuracy) || summary.accuracy < 0 || summary.accuracy > 100
+      || !Number.isInteger(summary.pointsEarned) || summary.pointsEarned < 0
+      || !Number.isFinite(Date.parse(startedAt))) return false;
+    const previousBest = state.highestStreak;
+    const previousHistory = state.sessionHistory;
+    state.highestStreak = Math.max(state.highestStreak, summary.highestStreak);
+    state.sessionHistory = [{
+      date: new Date(startedAt).toISOString(),
+      correct: summary.correct,
+      total: summary.totalAnswers,
+      accuracy: summary.accuracy,
+      points: summary.pointsEarned,
+    }, ...state.sessionHistory].slice(0, 5);
+    if (persist()) return true;
+    state.highestStreak = previousBest;
+    state.sessionHistory = previousHistory;
+    return false;
+  },
   removeMistake(id) {
     state.mistakes = state.mistakes.filter((item) => item.id !== id);
     persist();
@@ -145,7 +187,9 @@ export const storage = {
     return persist();
   },
   importCustomQuestions(questions) {
-    const knownIds = new Set(state.customQuestions.map((item) => item.id));
+    const previousQuestions = state.customQuestions;
+    const imported = [];
+    const knownIds = new Set(previousQuestions.map((item) => item.id));
     let sequence = 0;
     for (const original of questions) {
       const question = { ...original };
@@ -155,9 +199,12 @@ export const storage = {
         question.id = `custom-import-${Date.now().toString(36)}-${sequence}`;
       }
       knownIds.add(question.id);
-      state.customQuestions.push(question);
+      imported.push(question);
     }
-    return persist();
+    state.customQuestions = [...previousQuestions, ...imported];
+    if (persist()) return imported.length;
+    state.customQuestions = previousQuestions;
+    throw new Error('Soal kustom tidak dapat disimpan. Periksa ruang penyimpanan browser.');
   },
   deleteCustomQuestion(id) {
     state.customQuestions = state.customQuestions.filter((item) => item.id !== id);
@@ -196,6 +243,13 @@ export const storage = {
       || !(data.correctIds ?? data.rewardedIds).every((id) => data.answeredIds.includes(id))
       || !Array.isArray(data.mistakes) || !data.mistakes.every((item) => item && typeof item.id === 'string' && data.answeredIds.includes(item.id) && !(data.correctIds ?? data.rewardedIds).includes(item.id) && item.question?.id === item.id && validBackupQuestion(item.question) && typeof item.answer === 'string')
       || new Set(data.mistakes.map((item) => item?.id)).size !== data.mistakes.length
+      || (data.highestStreak !== undefined && (!Number.isInteger(data.highestStreak) || data.highestStreak < 0))
+      || (data.sessionHistory !== undefined && (!Array.isArray(data.sessionHistory) || data.sessionHistory.length > 5
+        || !data.sessionHistory.every((item) => item && typeof item.date === 'string' && Number.isFinite(Date.parse(item.date))
+          && Number.isInteger(item.correct) && item.correct >= 0
+          && Number.isInteger(item.total) && item.total >= item.correct
+          && Number.isInteger(item.accuracy) && item.accuracy >= 0 && item.accuracy <= 100
+          && Number.isInteger(item.points) && item.points >= 0)))
       || !Array.isArray(data.unlocked) || !data.unlocked.every((id) => typeof id === 'string')
       || !THEMES.has(data.theme)
       || typeof data.soundEnabled !== 'boolean'
@@ -216,6 +270,8 @@ export const storage = {
       answeredIds: [...new Set(data.answeredIds)],
       correctIds: [...new Set(data.correctIds ?? data.rewardedIds)],
       rewardedIds: [...new Set(data.rewardedIds)],
+      highestStreak: data.highestStreak ?? 0,
+      sessionHistory: (data.sessionHistory ?? []).map((item) => ({ ...item })),
       unlocked: [...new Set(data.unlocked)],
       mistakes: data.mistakes.map((item) => structuredClone(item)),
       customQuestions: data.customQuestions.map((question) => structuredClone(question)),
