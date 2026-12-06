@@ -184,7 +184,8 @@ form.addEventListener('submit', (event) => {
   document.dispatchEvent(new CustomEvent('andar-quiz:toast', { detail: 'Soal berhasil disimpan.' }));
 });
 
-for (const toolbar of document.querySelectorAll('.symbol-toolbar')) {
+const toolbarSelector = '.symbol-toolbar[data-symbols-for="question"], .symbol-toolbar[data-symbols-group="options"], .symbol-toolbar[data-symbols-for="acceptedAnswers"], .symbol-toolbar[data-symbols-for="explanation"]';
+for (const toolbar of document.querySelectorAll(toolbarSelector)) {
   for (const symbol of symbols) {
     const button = node('button', symbol);
     button.type = 'button';

@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
   <rect width="240" height="140" rx="18" fill="#f1edff"/>
-  <circle cx="120" cy="66" r="39" fill="#fff" stroke="#b7a4f5" stroke-width="4"/>
+  <circle cx="120" cy="66" r="39" fill="#fff"/>
   <path d="M120 66V27a39 39 0 0 1 39 39z" fill="#7557e8"/>
-  <text x="120" y="128" text-anchor="middle" fill="#65558f" font-family="sans-serif" font-size="15">Bagian yang diwarnai</text>
+  <path d="M120 27v78M81 66h78" fill="none" stroke="#b7a4f5" stroke-width="2"/>
+  <circle cx="120" cy="66" r="39" fill="none" stroke="#65558f" stroke-width="3"/>
+  <text x="120" y="128" text-anchor="middle" fill="#65558f" font-family="sans-serif" font-size="13">Pizza terbagi menjadi 4 bagian sama besar</text>
 </svg>
