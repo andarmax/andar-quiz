@@ -90,14 +90,15 @@
             <section class="side-card progress-card">
               <div class="side-card-heading"><span class="side-icon icon-lilac" aria-hidden="true">↗</span><span class="eyebrow">PROGRES</span></div>
               <h3>Progres latihan</h3>
-              <p>Jumlah soal yang sudah dijawab.</p>
+              <p>Jumlah soal yang sudah dijawab benar.</p>
               <div class="progress-track"><span id="progress-bar"></span></div>
-              <div class="progress-label"><span id="progress-caption">0 soal dijawab</span><span id="progress-percent">0%</span></div>
+              <div class="progress-label"><span id="progress-caption">0 soal dipahami</span><span id="progress-percent">0%</span></div>
             </section>
             <section class="side-card tip-card">
               <div class="side-card-heading"><span class="side-icon icon-yellow" aria-hidden="true">i</span><span class="eyebrow">PETUNJUK</span></div>
-              <p class="tip-quote">Gunakan petunjuk untuk membuka satu langkah berikutnya.</p>
-              <span class="tip-credit">Petunjuk tersedia di setiap soal.</span>
+              <p class="tip-quote">Token petunjuk membuka satu langkah berikutnya.</p>
+              <span class="tip-credit">Stok: <strong id="hint-stock">0</strong> · 5 poin per petunjuk.</span>
+              <button id="hint-shop-link" class="text-button" type="button" data-view="shop" hidden>Tambah petunjuk <span aria-hidden="true">→</span></button>
             </section>
             <section class="side-card quick-shop">
               <div><span class="eyebrow">GUNAKAN POIN</span><h3>Hint, retry, dan tema</h3></div>
@@ -121,7 +122,7 @@
       </section>
 
       <section id="view-mistakes" class="view page-view" aria-labelledby="mistakes-title" hidden>
-        <div class="page-heading"><p class="eyebrow">RIWAYAT JAWABAN</p><h1 id="mistakes-title">Soal untuk diulas.</h1><p>Jawaban salah tersimpan bersama pembahasan dan bisa dicoba lagi.</p></div>
+        <div class="page-heading"><p class="eyebrow">RIWAYAT JAWABAN</p><h1 id="mistakes-title">Soal untuk diulas.</h1><p>Jawaban salah tersimpan bersama pembahasan. Buka akses coba ulang di Toko poin untuk mengerjakannya lagi.</p></div>
         <div id="mistake-list" class="mistake-list"></div>
       </section>
 
@@ -189,6 +190,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title">
       <div class="dialog-symbol" id="result-symbol">✓</div><h2 id="result-title">Jawaban</h2><p id="result-message"></p>
+      <p id="result-correct-answer" class="answer-reveal"></p>
       <div id="result-explanation" class="result-explanation"></div>
       <button id="result-next" class="button button-primary" type="button">Lanjutkan</button>
     </dialog>

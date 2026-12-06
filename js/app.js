@@ -91,12 +91,15 @@ function updateStats(pointsEarned = 0) {
     scorePill.append(reward);
     window.setTimeout(() => reward.remove(), 850);
   }
-  solvedTotal.textContent = String(state.answeredIds.length);
+  solvedTotal.textContent = String(state.correctIds.length);
+  const hintStock = state.unlocked.includes('hint-pack') ? 1 : 0;
+  document.querySelector('#hint-stock').textContent = String(hintStock);
+  document.querySelector('#hint-shop-link').hidden = hintStock > 0;
   streakTotal.textContent = String(engine?.getStreak() ?? 0);
   const progress = engine?.getProgress() ?? 0;
   document.querySelector('#progress-bar').style.width = `${progress}%`;
   document.querySelector('#progress-percent').textContent = `${progress}%`;
-  document.querySelector('#progress-caption').textContent = `${state.answeredIds.length} soal dijawab`;
+  document.querySelector('#progress-caption').textContent = `${state.correctIds.length} soal dipahami`;
 }
 
 function renderQuestion() {
@@ -200,13 +203,14 @@ function presentResult(result) {
       ? `${result.feedback} Soal kustom tidak memberikan poin.`
       : result.correct ? `${result.feedback} Hadiah poin untuk soal ini sudah pernah diambil.` : result.feedback;
   document.querySelector('#result-message').textContent = feedback;
+  const correctAnswer = result.question.type === 'mcq'
+    ? result.question.options.find((option) => option.id === (result.question.answer ?? result.question.options[result.question.correctIndex]?.id))?.text
+    : result.question.acceptedAnswers?.[0];
+  const answerReveal = document.querySelector('#result-correct-answer');
+  answerReveal.textContent = correctAnswer ? `Jawaban yang benar: ${correctAnswer}` : '';
+  answerReveal.hidden = !correctAnswer;
   const explanation = document.querySelector('#result-explanation');
   explanation.replaceChildren(el('strong', 'Pembahasan'), el('p', result.question.explanation));
-  if (result.question.type === 'mcq') {
-    const correctId = result.question.answer ?? result.question.options[result.question.correctIndex]?.id;
-    const correctOption = result.question.options.find((option) => option.id === correctId);
-    if (correctOption) explanation.append(el('p', `Jawaban benar: ${correctOption.text}`, 'answer-reveal'));
-  }
   explanation.classList.remove('is-entering');
   requestAnimationFrame(() => explanation.classList.add('is-entering'));
   appendImage(explanation, result.question.explanationImage, 'Ilustrasi pembahasan');
@@ -260,14 +264,32 @@ function renderShop() {
   for (const item of catalog) {
     const card = el('article', undefined, 'shop-item');
     card.dataset.itemId = item.id;
-    card.append(el('div', item.icon, 'shop-icon'), el('h2', item.name), el('p', item.description));
+    const icon = el('div', item.id === 'mistake-retry' ? undefined : item.icon, 'shop-icon');
+    if (item.id === 'mistake-retry') {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M20 7v5h-5M20 12a8 8 0 1 1-2.34-5.66L20 9');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', 'currentColor');
+      path.setAttribute('stroke-linecap', 'round');
+      path.setAttribute('stroke-linejoin', 'round');
+      path.setAttribute('stroke-width', '1.8');
+      svg.append(path);
+      icon.append(svg);
+    }
+    card.append(icon, el('h2', item.name), el('p', item.description));
     const footer = el('div', undefined, 'shop-price');
     footer.append(el('span', `${item.price} poin`));
     const unlocked = storage.isUnlocked(item.id);
     const isActiveTheme = item.kind === 'theme' && storage.getState().theme === item.theme;
-    const label = item.kind === 'theme' && unlocked ? (isActiveTheme ? 'Digunakan' : 'Gunakan') : unlocked ? 'Terbuka' : 'Buka';
+    const label = item.kind === 'hint-pack'
+      ? unlocked ? 'Stok tersedia' : 'Beli satu'
+      : item.kind === 'theme' && unlocked ? (isActiveTheme ? 'Digunakan' : 'Gunakan') : unlocked ? 'Terbuka' : 'Buka';
     const button = el('button', label, 'button button-primary');
     button.type = 'button';
+    if (item.kind === 'hint-pack') button.disabled = unlocked;
     if (unlocked && item.kind !== 'hint-pack') button.disabled = item.kind !== 'theme' || isActiveTheme;
     button.addEventListener('click', () => {
       if (item.kind === 'theme' && storage.isUnlocked(item.id)) {
@@ -309,17 +331,20 @@ function renderMistakes() {
     card.append(el('h2', question.question));
     card.append(el('p', `Jawabanmu: ${mistake.answer || '—'}`, 'mistake-answer'));
     card.append(el('p', `Pembahasan: ${question.explanation}`));
-    if (canRetry()) {
-      const retry = el('button', 'Coba ulang soal ini', 'button button-secondary');
-      retry.type = 'button';
-      retry.addEventListener('click', () => {
-        engine.setFilters({ jenjang: 'all', mapel: 'all', type: 'all' });
-        engine.current = question;
-        navigate('quiz');
-        renderQuestion();
-      });
-      card.append(retry);
-    }
+    const retry = el('button', 'Coba ulang', 'button button-secondary');
+    retry.type = 'button';
+    retry.addEventListener('click', () => {
+      if (!canRetry()) {
+        notify('Buka akses “Ulangi soal keliru” di Toko poin untuk mengerjakannya kembali.');
+        navigate('shop');
+        return;
+      }
+      engine.setFilters({ jenjang: 'all', mapel: 'all', type: 'all' });
+      engine.beginSession([question.id], true);
+      navigate('quiz');
+      startTimer();
+    });
+    card.append(retry);
     container.append(card);
   }
 }

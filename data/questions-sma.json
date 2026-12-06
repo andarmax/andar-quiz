@@ -50,7 +50,7 @@
     "points": 14,
     "question": "Akar-akar persamaan x² − 5x + 6 = 0 adalah ...",
     "image": "assets/images/sma/akar-kuadrat.svg",
-    "imageAlt": "Grafik parabola persamaan kuadrat yang memotong sumbu x di 2 dan 3.",
+    "imageAlt": "Grafik parabola persamaan kuadrat yang memotong sumbu x di dua titik.",
     "options": [
       { "id": "A", "text": "x = 1 dan x = 6" },
       { "id": "B", "text": "x = 2 dan x = 3" },

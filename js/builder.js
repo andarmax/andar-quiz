@@ -91,7 +91,10 @@ function appendImage(parent, path, alt) {
 function updatePreview() {
   const question = collectQuestion();
   preview.replaceChildren();
-  const meta = node('span', `${question.jenjang} · ${question.mapel} · ${question.type === 'mcq' ? 'Pilihan ganda' : 'Isian'}`, 'meta-tag');
+  const metadata = [question.jenjang, question.mapel, question.type === 'mcq' ? 'Pilihan ganda' : 'Isian']
+    .filter((value) => typeof value === 'string' && value.trim())
+    .join(' · ');
+  const meta = node('span', metadata, 'meta-tag');
   preview.append(meta, node('h2', question.question || 'Pertanyaanmu akan tampil di sini.'));
   appendImage(preview, question.image, 'Ilustrasi untuk pratinjau soal');
   if (question.type === 'mcq') {

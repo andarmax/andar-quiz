@@ -13,6 +13,9 @@ export const catalog = [
 export function buy(itemId) {
   const item = catalog.find((entry) => entry.id === itemId);
   if (!item) return { success: false, message: 'Item tidak ditemukan.' };
+  if (item.kind === 'hint-pack' && storage.isUnlocked(item.id)) {
+    return { success: false, message: 'Kamu masih memiliki satu petunjuk.' };
+  }
   if (item.kind !== 'hint-pack' && storage.isUnlocked(item.id)) {
     return { success: false, message: 'Item ini sudah terbuka.' };
   }

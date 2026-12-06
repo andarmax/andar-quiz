@@ -169,6 +169,6 @@ export class QuizEngine {
   resetClock() { this.startedAt = Date.now(); }
   getTimeLeft() { return Math.max(0, this.challengeSeconds - Math.floor((Date.now() - this.startedAt) / 1000)); }
   setChallengeMode(enabled) { this.challengeMode = enabled; this.resetClock(); }
-  getProgress() { return this.questions.length ? Math.min(100, Math.round((storage.getState().answeredIds.length / this.questions.length) * 100)) : 0; }
+  getProgress() { return this.questions.length ? Math.min(100, Math.round((storage.getState().correctIds.length / this.questions.length) * 100)) : 0; }
   getStreak() { return this.streak; }
 }

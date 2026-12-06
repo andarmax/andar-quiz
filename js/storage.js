@@ -6,6 +6,7 @@ function freshState() {
   return {
     points: 0,
     answeredIds: [],
+    correctIds: [],
     rewardedIds: [],
     mistakes: [],
     unlocked: [],
@@ -47,11 +48,15 @@ function readState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return freshState();
     const saved = JSON.parse(raw);
+    const savedCorrectIds = Array.isArray(saved.correctIds)
+      ? saved.correctIds
+      : Array.isArray(saved.rewardedIds) ? saved.rewardedIds : [];
     return {
       ...freshState(),
       ...saved,
       points: Number.isFinite(saved.points) && saved.points >= 0 ? saved.points : 0,
       answeredIds: Array.isArray(saved.answeredIds) ? saved.answeredIds.filter((id) => typeof id === 'string') : [],
+      correctIds: [...new Set(savedCorrectIds.filter((id) => typeof id === 'string'))],
       rewardedIds: Array.isArray(saved.rewardedIds) ? saved.rewardedIds.filter((id) => typeof id === 'string') : [],
       mistakes: Array.isArray(saved.mistakes) ? saved.mistakes.filter((item) => item && typeof item.id === 'string') : [],
       unlocked: Array.isArray(saved.unlocked) ? saved.unlocked.filter((id) => typeof id === 'string') : [],
@@ -94,6 +99,7 @@ export const storage = {
   recordAnswer(question, answer, correct) {
     if (!state.answeredIds.includes(question.id)) state.answeredIds.push(question.id);
     const alreadyRewarded = state.rewardedIds.includes(question.id);
+    if (correct && !state.correctIds.includes(question.id)) state.correctIds.push(question.id);
     if (correct && !alreadyRewarded) state.rewardedIds.push(question.id);
     if (!correct && !state.mistakes.some((item) => item.id === question.id)) {
       state.mistakes.push({
@@ -184,9 +190,11 @@ export const storage = {
     }
     if (!Number.isInteger(data.points) || data.points < 0
       || !Array.isArray(data.answeredIds) || !data.answeredIds.every((id) => typeof id === 'string')
+      || (data.correctIds !== undefined && (!Array.isArray(data.correctIds) || !data.correctIds.every((id) => typeof id === 'string')))
       || !Array.isArray(data.rewardedIds) || !data.rewardedIds.every((id) => typeof id === 'string')
       || !data.rewardedIds.every((id) => data.answeredIds.includes(id))
-      || !Array.isArray(data.mistakes) || !data.mistakes.every((item) => item && typeof item.id === 'string' && data.answeredIds.includes(item.id) && !data.rewardedIds.includes(item.id) && item.question?.id === item.id && validBackupQuestion(item.question) && typeof item.answer === 'string')
+      || !(data.correctIds ?? data.rewardedIds).every((id) => data.answeredIds.includes(id))
+      || !Array.isArray(data.mistakes) || !data.mistakes.every((item) => item && typeof item.id === 'string' && data.answeredIds.includes(item.id) && !(data.correctIds ?? data.rewardedIds).includes(item.id) && item.question?.id === item.id && validBackupQuestion(item.question) && typeof item.answer === 'string')
       || new Set(data.mistakes.map((item) => item?.id)).size !== data.mistakes.length
       || !Array.isArray(data.unlocked) || !data.unlocked.every((id) => typeof id === 'string')
       || !THEMES.has(data.theme)
@@ -206,6 +214,7 @@ export const storage = {
       ...data,
       points: Math.floor(data.points),
       answeredIds: [...new Set(data.answeredIds)],
+      correctIds: [...new Set(data.correctIds ?? data.rewardedIds)],
       rewardedIds: [...new Set(data.rewardedIds)],
       unlocked: [...new Set(data.unlocked)],
       mistakes: data.mistakes.map((item) => structuredClone(item)),
