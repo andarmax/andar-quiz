@@ -20,8 +20,12 @@ Buka `http://localhost:8000`. Tidak ada dependensi npm yang perlu dipasang. Prog
 - Bank contoh berisi 27 soal (9 per jenjang), termasuk 18 soal tambahan dengan sembilan ilustrasi SVG lokal baru.
 - Hadiah diberikan hanya untuk jawaban benar pertama per ID soal; pengulangan dan retry tidak menghasilkan poin lagi.
 - Toko tema, petunjuk sekali pakai, dan akses untuk mencoba ulang soal pada mistake bank.
-- Question Builder mendukung live preview, edit/hapus, validasi, impor/ekspor JSON, dan penyimpanan lokal.
-- Tema terang, malam, samudra, dan senja; tema samudra/senja/malam dibuka memakai poin.
+- Ringkasan sesi mencatat benar/salah, akurasi, rincian jenjang/mapel, poin, dan streak; soal yang salah dapat diulang.
+- Question Builder mendukung live preview, edit/hapus, validasi, sisip simbol matematika/sains, impor/ekspor JSON, dan penyimpanan lokal.
+- Progres dapat diekspor sebagai cadangan JSON bertanggal dan dipulihkan setelah konfirmasi; cadangan yang tidak valid atau versinya tidak dikenal ditolak.
+- Tema kertas standar, malam, samudra, senja, Kertas Kotak Matematika, dan Papan Tulis Gelap; tema tambahan dibuka memakai poin.
+- PWA dapat dipasang dan menggunakan Service Worker untuk memuat aplikasi dan bank soal inti saat offline setelah kunjungan pertama. Peramban memerlukan HTTPS (GitHub Pages sudah menyediakan HTTPS).
+- Efek suara sintetis ringan memakai Web Audio API dan dapat dimatikan dari header.
 - Konten dinamis dibuat lewat DOM API (`createElement`/`textContent`); gambar kustom dibatasi pada path lokal di `assets/images/`.
 
 ## Menambah bank soal
@@ -52,7 +56,7 @@ Soal `mcq` menggunakan empat `options` berupa array `{ "id": "A", "text": "..." 
 1. Push semua file proyek ke branch utama pada `andarmax/andar-quiz`.
 2. Pada repository GitHub, buka **Settings → Pages**.
 3. Di bagian build/deployment, pilih **Deploy from a branch**, pilih branch utama dan folder **/(root)**, lalu simpan.
-4. Tunggu workflow validasi JSON dan proses Pages selesai; URL situs akan muncul di halaman Pages.
+4. Tunggu workflow validasi JSON dan proses Pages selesai; URL situs akan muncul di halaman Pages. Setelah kunjungan pertama, aplikasi dan soal inti tersedia offline; buka dengan HTTPS untuk menginstal ke layar utama.
 
 `index.html` berada di root dan `.nojekyll` menonaktifkan pemrosesan Jekyll. Gunakan HTTPS Pages; aplikasi tidak mengirim jawaban atau progres ke server.
 
@@ -61,6 +65,6 @@ Soal `mcq` menggunakan empat `options` berupa array `{ "id": "A", "text": "..." 
 - Instruksi repository ada di `.github/copilot-instructions.md`.
 - Agen khusus ada di `.github/agents/`: `quiz-architect`, `frontend-builder`, `curriculum-author`, dan `qa-reviewer`.
 - Skill penulisan bank soal, ekonomi poin, dan pemeriksaan aset/JSON ada di `.github/skills/`.
-- `.github/workflows/validate-json.yml` memvalidasi setiap file JSON pada setiap `push` dan `pull_request`.
+- `.github/workflows/validate-json.yml` memvalidasi setiap file JSON pada `push`, `pull_request`, atau pemicu manual (**Actions → Validate JSON → Run workflow**).
 
-Sebelum rilis, periksa juga ID duplikat, semua referensi gambar, hasil hitung dan pembahasan, jalur aman untuk konten dinamis, serta tampilan desktop/ponsel.
+Sebelum rilis, periksa juga ID duplikat, semua referensi gambar, hasil hitung dan pembahasan, jalur aman untuk konten dinamis, serta tampilan desktop/ponsel. Jika mengubah aset aplikasi yang dicache, perbarui daftar `CORE_ASSETS` dan naikkan `CACHE_NAME` pada `sw.js` agar pengguna menerima cache baru.

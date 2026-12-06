@@ -1,6 +1,7 @@
 import { storage } from './storage.js';
 import { QuizEngine } from './quiz-engine.js';
 import { catalog, buy, canRetry } from './unlockables.js';
+import { sound } from './sound.js';
 import './builder.js';
 
 const questionCard = document.querySelector('#question-card');
@@ -14,6 +15,7 @@ let allQuestions = [];
 let selectedAnswer = '';
 let timerHandle = null;
 let toastHandle = null;
+let latestSummary = null;
 
 function el(tag, text, className) {
   const element = document.createElement(tag);
@@ -51,10 +53,29 @@ function notify(message) {
 document.addEventListener('andar-quiz:toast', (event) => notify(event.detail));
 document.addEventListener('andar-quiz:questions-updated', () => {
   const saved = storage.getState();
-  allQuestions = [...allQuestions.filter((question) => !saved.customQuestions.some((custom) => custom.id === question.id)), ...saved.customQuestions];
+  allQuestions = [...allQuestions.filter((question) => !question.id.startsWith('custom-')), ...saved.customQuestions];
   engine?.setQuestions(allQuestions);
   renderSubjects();
+  engine?.setFilters({
+    jenjang: document.querySelector('#filter-grade').value,
+    mapel: document.querySelector('#filter-subject').value,
+    type: document.querySelector('#filter-type').value,
+  });
   renderQuestion();
+  renderShop();
+});
+
+document.addEventListener('andar-quiz:state-restored', () => {
+  const saved = storage.getState();
+  applyTheme(saved.theme);
+  updateSoundToggle();
+  allQuestions = [...allQuestions.filter((question) => !saved.customQuestions.some((custom) => custom.id === question.id)), ...saved.customQuestions];
+  engine.setQuestions(allQuestions);
+  renderSubjects();
+  renderQuestion();
+  renderShop();
+  renderMistakes();
+  updateStats();
 });
 
 function updateStats(pointsEarned = 0) {
@@ -161,10 +182,10 @@ function renderQuestion() {
   updateStats();
 }
 
-function submitAnswer() {
-  const result = engine.submit(selectedAnswer);
+function presentResult(result) {
   if (!result.question) return notify(result.feedback);
   if (result.feedback.startsWith('Tulis atau pilih')) return notify(result.feedback);
+  window.clearInterval(timerHandle);
   questionCard.classList.remove('is-correct', 'is-incorrect');
   questionCard.classList.add(result.correct ? 'is-correct' : 'is-incorrect');
   document.querySelector('#result-title').textContent = result.correct ? 'Jawaban tepat' : 'Jawaban belum tepat';
@@ -172,6 +193,7 @@ function submitAnswer() {
   document.querySelector('#result-symbol').style.color = result.correct ? '#45ac91' : '#c08a36';
   document.querySelector('#result-symbol').style.background = result.correct ? '#e8f8f2' : '#fff4df';
   document.querySelector('#result-symbol').classList.toggle('is-incorrect', !result.correct);
+  sound.play(result.correct ? 'correct' : 'incorrect');
   const feedback = result.earned
     ? `${result.feedback} Kamu mendapat ${result.earned} poin${engine.challengeMode ? ' (bonus tantangan)' : ''}.`
     : result.correct && result.customQuestion
@@ -188,8 +210,48 @@ function submitAnswer() {
   explanation.classList.remove('is-entering');
   requestAnimationFrame(() => explanation.classList.add('is-entering'));
   appendImage(explanation, result.question.explanationImage, 'Ilustrasi pembahasan');
+  document.querySelector('#result-next').textContent = result.sessionComplete ? 'Lihat ringkasan sesi' : 'Lanjutkan';
   resultDialog.showModal();
   updateStats(result.earned);
+}
+
+function submitAnswer() {
+  presentResult(engine.submit(selectedAnswer));
+}
+
+function renderSessionSummary(summary) {
+  latestSummary = summary;
+  document.querySelector('#summary-caption').textContent = `${summary.totalAnswers} jawaban tercatat dalam sesi ini.`;
+  const stats = document.querySelector('#summary-stats');
+  stats.replaceChildren();
+  const metrics = [
+    ['Benar', summary.correct],
+    ['Salah', summary.incorrect],
+    ['Akurasi', `${summary.accuracy}%`],
+    ['Poin sesi', summary.pointsEarned],
+    ['Streak tertinggi', summary.highestStreak],
+  ];
+  for (const [label, value] of metrics) {
+    const item = el('div', undefined, 'summary-stat');
+    item.append(el('span', label), el('strong', String(value)));
+    stats.append(item);
+  }
+  const breakdown = document.querySelector('#summary-breakdown');
+  breakdown.replaceChildren();
+  if (!summary.breakdown.length) {
+    breakdown.append(el('p', 'Belum ada jawaban untuk dirinci.', 'empty-state'));
+  }
+  for (const group of summary.breakdown) {
+    const row = el('div', undefined, 'summary-row');
+    row.append(
+      el('span', `${group.jenjang} · ${group.mapel}`),
+      el('strong', `${group.correct} benar · ${group.incorrect} salah · ${group.accuracy}%`),
+    );
+    breakdown.append(row);
+  }
+  document.querySelector('#retry-wrong').disabled = summary.wrongIds.length === 0;
+  navigate('summary');
+  sound.play('session');
 }
 
 function renderShop() {
@@ -215,6 +277,7 @@ function renderShop() {
         const result = buy(item.id);
         notify(result.message);
         if (result.success && item.kind === 'theme') applyTheme(item.theme);
+        if (result.success) sound.play('unlock');
         renderShop();
         if (result.success) document.querySelector(`[data-item-id="${item.id}"]`)?.classList.add('is-unlocked');
         updateStats();
@@ -271,6 +334,7 @@ function renderSubjects() {
 }
 
 function navigate(view) {
+  if (view !== 'quiz') window.clearInterval(timerHandle);
   for (const section of document.querySelectorAll('.view')) {
     const active = section.id === `view-${view}`;
     section.classList.toggle('is-visible', active);
@@ -280,6 +344,7 @@ function navigate(view) {
   if (view === 'shop') renderShop();
   if (view === 'mistakes') renderMistakes();
   if (view === 'quiz') renderQuestion();
+  sound.play('click');
   const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   window.scrollTo({ top: 0, behavior: scrollBehavior });
 }
@@ -294,8 +359,7 @@ function startTimer() {
     if (engine.getTimeLeft() === 0) {
       window.clearInterval(timerHandle);
       notify('Waktu habis. Soal berikutnya dimuat.');
-      engine.next();
-      renderQuestion();
+      presentResult(engine.submit('waktu habis'));
     }
   }, 250);
 }
@@ -319,6 +383,7 @@ try {
   engine = new QuizEngine(allQuestions);
   renderSubjects();
   applyTheme(saved.theme);
+  updateSoundToggle();
   renderQuestion();
 } catch (error) {
   console.error('Aplikasi tidak dapat memuat bank soal.', error);
@@ -326,15 +391,29 @@ try {
 }
 
 for (const button of document.querySelectorAll('[data-view]')) {
-  button.addEventListener('click', () => navigate(button.dataset.view));
+  button.addEventListener('click', () => {
+    navigate(button.dataset.view);
+    if (button.dataset.view === 'quiz') startTimer();
+  });
 }
 document.querySelector('#quiz-filters').addEventListener('change', () => {
+  window.clearInterval(timerHandle);
+  const previous = engine.sessionSummary();
+  const hasAnswers = previous.totalAnswers > 0;
+  if (hasAnswers) {
+    previous.complete = true;
+    engine.endSession();
+  }
   engine.setFilters({
     jenjang: document.querySelector('#filter-grade').value,
     mapel: document.querySelector('#filter-subject').value,
     type: document.querySelector('#filter-type').value,
   });
-  renderQuestion();
+  if (hasAnswers) renderSessionSummary(previous);
+  else {
+    renderQuestion();
+    startTimer();
+  }
 });
 document.querySelector('#mode-toggle').addEventListener('click', (event) => {
   const enabled = event.currentTarget.getAttribute('aria-pressed') !== 'true';
@@ -346,10 +425,113 @@ document.querySelector('#mode-toggle').addEventListener('click', (event) => {
 });
 document.querySelector('#result-next').addEventListener('click', () => {
   resultDialog.close();
+  if (engine.sessionSummary().complete) {
+    renderSessionSummary(engine.sessionSummary());
+    return;
+  }
   engine.next();
   renderQuestion();
   startTimer();
 });
-document.querySelector('#result-dialog').addEventListener('close', () => {
-  if (!resultDialog.returnValue) return;
+resultDialog.addEventListener('cancel', (event) => {
+  event.preventDefault();
 });
+
+function updateSoundToggle() {
+  const enabled = sound.enabled();
+  const toggle = document.querySelector('#sound-toggle');
+  toggle.setAttribute('aria-pressed', String(enabled));
+  toggle.setAttribute('aria-label', enabled ? 'Matikan suara' : 'Aktifkan suara');
+  document.querySelector('#sound-label').textContent = enabled ? 'Suara aktif' : 'Suara bisu';
+  document.querySelector('.sound-on-icon').classList.toggle('is-muted', !enabled);
+}
+
+document.querySelector('#sound-toggle').addEventListener('click', () => {
+  const enabled = !sound.enabled();
+  sound.setEnabled(enabled);
+  updateSoundToggle();
+  if (enabled) sound.play('click');
+});
+
+document.querySelector('#end-session').addEventListener('click', () => {
+  const summary = engine.sessionSummary();
+  if (!summary.totalAnswers) {
+    notify('Jawab setidaknya satu soal sebelum mengakhiri sesi.');
+    return;
+  }
+  window.clearInterval(timerHandle);
+  renderSessionSummary(engine.endSession());
+});
+
+document.querySelector('#retry-wrong').addEventListener('click', () => {
+  if (!latestSummary?.wrongIds.length) return;
+  document.querySelector('#filter-grade').value = 'all';
+  document.querySelector('#filter-subject').value = 'all';
+  document.querySelector('#filter-type').value = 'all';
+  engine.setFilters({ jenjang: 'all', mapel: 'all', type: 'all' });
+  engine.beginSession(latestSummary.wrongIds, true);
+  navigate('quiz');
+  startTimer();
+});
+
+document.querySelector('#new-session').addEventListener('click', () => {
+  engine.beginSession();
+  navigate('quiz');
+  startTimer();
+});
+
+document.querySelector('#back-to-filters').addEventListener('click', () => {
+  engine.beginSession();
+  navigate('quiz');
+  startTimer();
+  document.querySelector('#filter-grade').focus();
+});
+
+document.querySelector('#export-progress').addEventListener('click', () => {
+  const blob = new Blob([storage.exportUserProgress()], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `andar-quiz-progres-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+document.querySelector('#import-progress').addEventListener('change', async (event) => {
+  const [file] = event.target.files;
+  const message = document.querySelector('#backup-message');
+  message.textContent = '';
+  if (!file) return;
+  try {
+    if (file.size > 5 * 1024 * 1024) throw new Error('Ukuran file cadangan melebihi 5 MB.');
+    if (!window.confirm('Impor akan mengganti progres, pengaturan, dan soal kustom di perangkat ini. Lanjutkan?')) return;
+    storage.importUserProgress(await file.text());
+    const restored = storage.getState();
+    allQuestions = [...allQuestions.filter((question) => !question.id.startsWith('custom-')), ...restored.customQuestions];
+    engine.setQuestions(allQuestions);
+    renderSubjects();
+    engine.setFilters({
+      jenjang: document.querySelector('#filter-grade').value,
+      mapel: document.querySelector('#filter-subject').value,
+      type: document.querySelector('#filter-type').value,
+    });
+    applyTheme(restored.theme);
+    updateSoundToggle();
+    updateStats();
+    renderMistakes();
+    renderQuestion();
+    document.dispatchEvent(new CustomEvent('andar-quiz:state-restored'));
+    message.textContent = 'Progres berhasil dipulihkan dari file cadangan.';
+    notify('Progres berhasil dipulihkan.');
+  } catch (error) {
+    message.textContent = `Impor gagal: ${error.message}`;
+  } finally {
+    event.target.value = '';
+  }
+});
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.getRegistration('./')
+    .then((registration) => registration ?? navigator.serviceWorker.register('./sw.js', { scope: './' }))
+    .catch((error) => console.error('Service Worker tidak dapat didaftarkan.', error));
+}

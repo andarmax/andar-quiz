@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f7fb">
+    <meta name="theme-color" content="#FAF7F0">
     <meta name="description" content="andar-quiz: kuis belajar interaktif SD, SMP, dan SMA. Kumpulkan poin dan pahami pembahasannya.">
     <title>andar-quiz — Belajar, Coba, Paham</title>
-    <link rel="icon" href="assets/images/brand-mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/styles.css">
-    <script type="module" src="js/app.js"></script>
+    <link rel="icon" href="./assets/images/brand-mark.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.svg">
+    <link rel="stylesheet" href="./css/styles.css">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Lewati ke konten</a>
@@ -36,6 +37,10 @@
         <strong id="points-total">0</strong>
         <span>poin</span>
       </div>
+      <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Matikan suara">
+        <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12-1a5 5 0 0 1 0 8m2-11a9 9 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="sound-label">Suara aktif</span>
+      </button>
     </header>
 
     <main id="main-content">
@@ -57,7 +62,10 @@
           <section class="quiz-column" aria-labelledby="quiz-heading">
             <div class="section-heading">
               <div><p class="eyebrow">SESI LATIHAN</p><h2 id="quiz-heading">Pilih soal</h2></div>
-              <button id="mode-toggle" class="mode-toggle" type="button" aria-pressed="false">Mode tantangan <span>○</span></button>
+              <div class="session-controls">
+                <button id="mode-toggle" class="mode-toggle" type="button" aria-pressed="false">Tantangan <span>○</span></button>
+                <button id="end-session" class="button button-secondary" type="button">Akhiri sesi</button>
+              </div>
             </div>
             <form id="quiz-filters" class="filter-row">
               <label>Jenjang
@@ -102,6 +110,14 @@
       <section id="view-shop" class="view page-view" aria-labelledby="shop-title" hidden>
         <div class="page-heading"><p class="eyebrow">TOKO POIN</p><h1 id="shop-title">Buka fitur dan tema.</h1><p>Tukarkan poin untuk hint, retry, dan tampilan tambahan.</p></div>
         <div id="shop-items" class="shop-grid"></div>
+        <article class="backup-card">
+          <div class="backup-card-copy"><h2>Cadangkan progres</h2><p>File berisi poin, riwayat, unlock, tema, suara, dan soal kustom. Simpan file dengan aman di perangkatmu.</p></div>
+          <div class="backup-actions">
+            <button id="export-progress" class="button button-primary" type="button">Ekspor progres</button>
+            <label class="button button-secondary backup-import">Impor progres<input id="import-progress" type="file" accept="application/json,.json"></label>
+          </div>
+          <p id="backup-message" class="form-message" role="status"></p>
+        </article>
       </section>
 
       <section id="view-mistakes" class="view page-view" aria-labelledby="mistakes-title" hidden>
@@ -120,8 +136,10 @@
               <label>Poin<input name="points" type="number" min="1" max="100" value="10" required></label>
             </div>
             <label>Pertanyaan<textarea name="question" rows="3" maxlength="500" required placeholder="Tulis pertanyaan dengan jelas…"></textarea></label>
+            <div class="symbol-toolbar" data-symbols-for="question" role="group" aria-label="Sisipkan simbol pada pertanyaan"></div>
             <label>Gambar (path relatif, opsional)<input name="image" maxlength="180" placeholder="assets/images/sd/ilustrasi.svg"></label>
             <div id="mcq-builder-fields">
+              <div class="symbol-toolbar" data-symbols-group="options" role="group" aria-label="Sisipkan simbol pada pilihan jawaban"></div>
               <fieldset><legend>Pilihan jawaban</legend>
                 <label class="choice-field">A<input name="optionA" maxlength="160" placeholder="Pilihan A"></label>
                 <label class="choice-field">B<input name="optionB" maxlength="160" placeholder="Pilihan B"></label>
@@ -130,9 +148,12 @@
               </fieldset>
               <label>Jawaban benar<select name="answer"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></label>
             </div>
-            <label id="fill-builder-field" hidden>Jawaban benar (pisahkan alternatif dengan tanda |)<input name="acceptedAnswers" maxlength="300" placeholder="contoh: 12 cm | 12 sentimeter"></label>
+            <label id="fill-builder-field" hidden>Jawaban benar (pisahkan alternatif dengan tanda |)<input name="acceptedAnswers" maxlength="300" placeholder="contoh: 12 cm | 12 sentimeter">
+              <span class="symbol-toolbar" data-symbols-for="acceptedAnswers" role="group" aria-label="Sisipkan simbol pada acceptedAnswers"></span>
+            </label>
             <label>Petunjuk<textarea name="hint" rows="2" maxlength="240" required placeholder="Petunjuk ringan untuk membantu berpikir…"></textarea></label>
             <label>Pembahasan<textarea name="explanation" rows="3" maxlength="700" required placeholder="Jelaskan konsep dan langkah penyelesaiannya…"></textarea></label>
+            <div class="symbol-toolbar" data-symbols-for="explanation" role="group" aria-label="Sisipkan simbol pada pembahasan"></div>
             <p id="builder-error" class="form-message" role="alert"></p>
             <div class="builder-actions">
               <button class="button button-primary" type="submit">Simpan soal</button>
@@ -145,6 +166,23 @@
         <div class="custom-bank-heading"><h2>Soal kustommu</h2><span id="custom-count">0 soal</span></div>
         <div id="custom-question-list" class="custom-question-list"></div>
       </section>
+
+      <section id="view-summary" class="view page-view" aria-labelledby="summary-title" hidden>
+        <div class="page-heading"><p class="eyebrow">RINGKASAN SESI</p><h1 id="summary-title">Hasil latihan</h1><p id="summary-caption"></p></div>
+        <article class="session-summary-card">
+          <div class="summary-stats" id="summary-stats"></div>
+          <section aria-labelledby="summary-breakdown-title">
+            <h2 id="summary-breakdown-title">Performa per pelajaran</h2>
+            <div id="summary-breakdown" class="summary-breakdown"></div>
+          </section>
+          <div class="summary-actions">
+            <button id="retry-wrong" class="button button-primary" type="button">Ulangi soal yang salah</button>
+            <button id="new-session" class="button button-secondary" type="button">Mulai sesi baru</button>
+            <button id="back-to-filters" class="button button-secondary" type="button">Kembali ke filter</button>
+          </div>
+        </article>
+      </section>
+
     </main>
 
     <footer class="footer"><span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 25 12 7h6l9 18h-6l-2-5H12l-2 5H5Zm9-10h3l-2-4-1 4Z" fill="currentColor"/><path d="M6 28h20" stroke="currentColor" stroke-width="2"/></svg></span><span>andar-quiz</span><span class="footer-dot">·</span><span>Kredit developer: ANDAR</span></footer>
@@ -154,5 +192,6 @@
       <div id="result-explanation" class="result-explanation"></div>
       <button id="result-next" class="button button-primary" type="button">Lanjutkan</button>
     </dialog>
+    <script type="module" src="./js/app.js"></script>
   </body>
 </html>

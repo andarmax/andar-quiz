@@ -8,7 +8,9 @@ const fillField = document.querySelector('#fill-builder-field');
 const customList = document.querySelector('#custom-question-list');
 const countLabel = document.querySelector('#custom-count');
 const imagePattern = /^assets\/images\/[a-zA-Z0-9/_-]+\.(?:svg|webp|png|jpe?g)$/i;
+const symbols = ['²', '³', '√', '×', '÷', '±', '≈', '≠', '≤', '≥', 'π', '°', '₂', '₃', '→'];
 let editId = '';
+let lastOptionInput = null;
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -37,7 +39,7 @@ export function validateQuestion(question) {
   if (typeof question.explanation !== 'string' || !question.explanation.trim()) return 'Pembahasan wajib diisi.';
   if (question.image && !safeImagePath(question.image)) return 'Gambar harus berupa path lokal yang aman di assets/images/.';
   if (question.type === 'mcq') {
-    if (!Array.isArray(question.options) || question.options.length < 2) return 'Pilihan ganda membutuhkan minimal dua opsi.';
+    if (!Array.isArray(question.options) || question.options.length !== 4) return 'Pilihan ganda membutuhkan tepat empat opsi.';
     if (!question.options.every((option) => typeof option.id === 'string' && typeof option.text === 'string' && option.text.trim())) return 'Setiap pilihan harus memiliki id dan teks.';
     const correctId = question.answer ?? question.options[question.correctIndex]?.id;
     if (!question.options.some((option) => option.id === correctId)) return 'Jawaban benar harus cocok dengan salah satu pilihan.';
@@ -119,6 +121,7 @@ function renderCustomQuestions() {
     const remove = node('button', 'Hapus', 'delete-question');
     remove.type = 'button';
     remove.addEventListener('click', () => {
+      if (!window.confirm(`Hapus soal "${question.question}" dari penyimpanan lokal?`)) return;
       storage.deleteCustomQuestion(question.id);
       renderCustomQuestions();
       document.dispatchEvent(new CustomEvent('andar-quiz:questions-updated'));
@@ -177,6 +180,35 @@ form.addEventListener('submit', (event) => {
   updatePreview();
   document.dispatchEvent(new CustomEvent('andar-quiz:toast', { detail: 'Soal berhasil disimpan.' }));
 });
+
+for (const toolbar of document.querySelectorAll('.symbol-toolbar')) {
+  for (const symbol of symbols) {
+    const button = node('button', symbol);
+    button.type = 'button';
+    button.setAttribute('aria-label', `Sisipkan simbol ${symbol}`);
+    button.title = `Sisipkan ${symbol}`;
+    button.addEventListener('mousedown', (event) => event.preventDefault());
+    button.addEventListener('click', () => {
+      const target = toolbar.dataset.symbolsGroup === 'options'
+        ? lastOptionInput
+        : form.elements[toolbar.dataset.symbolsFor];
+      if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+      const start = target.selectionStart ?? target.value.length;
+      const end = target.selectionEnd ?? start;
+      target.setRangeText(symbol, start, end, 'end');
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+      target.focus({ preventScroll: true });
+    });
+    toolbar.append(button);
+  }
+}
+
+for (const input of document.querySelectorAll('#mcq-builder-fields input')) {
+  input.addEventListener('focus', () => { lastOptionInput = input; });
+  input.addEventListener('click', () => { lastOptionInput = input; });
+}
+
+document.addEventListener('andar-quiz:state-restored', renderCustomQuestions);
 document.querySelector('#export-questions').addEventListener('click', () => {
   const data = JSON.stringify(storage.getState().customQuestions, null, 2);
   const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));

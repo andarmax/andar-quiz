@@ -12,29 +12,33 @@ export class QuizEngine {
     this.challengeSeconds = 45;
     this.startedAt = Date.now();
     this.hintShown = false;
+    this.session = null;
+    this.beginSession();
   }
 
   setQuestions(questions) {
     this.questions = questions;
-    this.current = null;
+    this.beginSession();
   }
 
   setFilters(filters) {
     this.filters = { ...this.filters, ...filters };
-    this.current = null;
+    this.beginSession();
   }
 
   getPool() {
     return this.questions.filter((question) =>
       (this.filters.jenjang === 'all' || question.jenjang === this.filters.jenjang)
       && (this.filters.mapel === 'all' || question.mapel === this.filters.mapel)
-      && (this.filters.type === 'all' || question.type === this.filters.type),
+      && (this.filters.type === 'all' || question.type === this.filters.type)
+      && (!this.session || this.session.questionIds.includes(question.id)),
     );
   }
 
   getCurrent() {
-    if (!this.current || !this.getPool().some((question) => question.id === this.current.id)) {
-      this.current = this.getPool()[0] ?? null;
+    const pool = this.getPool();
+    if (!this.current || !pool.some((question) => question.id === this.current.id)) {
+      this.current = pool.find((question) => !this.session?.attemptedIds.has(question.id)) ?? null;
       this.resetClock();
     }
     return this.current;
@@ -42,15 +46,36 @@ export class QuizEngine {
 
   next() {
     const pool = this.getPool();
-    if (!pool.length) {
-      this.current = null;
-      return null;
-    }
-    const index = this.current ? pool.findIndex((question) => question.id === this.current.id) : -1;
-    this.current = pool[(index + 1) % pool.length];
+    this.current = pool.find((question) => !this.session?.attemptedIds.has(question.id)) ?? null;
     this.hintShown = false;
     this.resetClock();
     return this.current;
+  }
+
+  beginSession(questionIds, ignoreFilters = false) {
+    const available = this.questions.filter((question) =>
+      (ignoreFilters || this.filters.jenjang === 'all' || question.jenjang === this.filters.jenjang)
+      && (ignoreFilters || this.filters.mapel === 'all' || question.mapel === this.filters.mapel)
+      && (ignoreFilters || this.filters.type === 'all' || question.type === this.filters.type)
+      && (!questionIds || questionIds.includes(question.id)),
+    );
+    this.session = {
+      startedAt: new Date().toISOString(),
+      questionIds: available.map((question) => question.id),
+      attemptedIds: new Set(),
+      answers: [],
+      correct: 0,
+      incorrect: 0,
+      pointsEarned: 0,
+      streak: 0,
+      highestStreak: 0,
+      finished: false,
+    };
+    this.streak = 0;
+    this.current = available[0] ?? null;
+    this.hintShown = false;
+    this.resetClock();
+    return this.sessionSummary();
   }
 
   submit(answer) {
@@ -66,7 +91,60 @@ export class QuizEngine {
       ? Math.max(1, Math.floor(question.points * (this.challengeMode ? 1.5 : 1)))
       : 0;
     if (earned) storage.addPoints(earned);
-    return { ...result, earned, firstCorrect, customQuestion: isCustom, question };
+    this.session.attemptedIds.add(question.id);
+    this.session.answers.push({
+      id: question.id,
+      jenjang: question.jenjang,
+      mapel: question.mapel,
+      correct: result.correct,
+      answer: String(answer ?? ''),
+    });
+    if (result.correct) {
+      this.session.correct += 1;
+      this.session.streak += 1;
+      this.session.highestStreak = Math.max(this.session.highestStreak, this.session.streak);
+    } else {
+      this.session.incorrect += 1;
+      this.session.streak = 0;
+    }
+    this.session.pointsEarned += earned;
+    const sessionComplete = this.session.attemptedIds.size >= this.session.questionIds.length;
+    if (sessionComplete) this.session.finished = true;
+    return { ...result, earned, firstCorrect, customQuestion: isCustom, question, sessionComplete };
+  }
+
+  endSession() {
+    if (!this.session) return null;
+    this.session.finished = true;
+    return this.sessionSummary();
+  }
+
+  sessionSummary() {
+    if (!this.session) return null;
+    const answers = this.session.answers;
+    const grouped = new Map();
+    for (const answer of answers) {
+      const key = `${answer.jenjang}\u0000${answer.mapel}`;
+      const group = grouped.get(key) ?? { jenjang: answer.jenjang, mapel: answer.mapel, correct: 0, incorrect: 0 };
+      group[answer.correct ? 'correct' : 'incorrect'] += 1;
+      grouped.set(key, group);
+    }
+    return {
+      totalAnswers: answers.length,
+      correct: this.session.correct,
+      incorrect: this.session.incorrect,
+      accuracy: answers.length ? Math.round((this.session.correct / answers.length) * 100) : 0,
+      pointsEarned: this.session.pointsEarned,
+      highestStreak: this.session.highestStreak,
+      breakdown: [...grouped.values()].map((group) => ({
+        ...group,
+        accuracy: group.correct + group.incorrect
+          ? Math.round((group.correct / (group.correct + group.incorrect)) * 100)
+          : 0,
+      })),
+      wrongIds: [...new Set(answers.filter((answer) => !answer.correct).map((answer) => answer.id))],
+      complete: this.session.finished,
+    };
   }
 
   getHint() {

@@ -38,6 +38,7 @@
       { "id": "D", "text": "45°C" }
     ],
     "answer": "C",
+    "correctIndex": 2,
     "hint": "Tambahkan kenaikan suhu pada suhu awal.",
     "explanation": "Suhu akhir = 20°C + 15°C = 35°C."
   },

@@ -14,6 +14,7 @@
       { "id": "D", "text": "14" }
     ],
     "answer": "C",
+    "correctIndex": 2,
     "hint": "Substitusikan 4 untuk x pada fungsi.",
     "explanation": "f(4) = 2(4) + 3 = 8 + 3 = 11."
   },
