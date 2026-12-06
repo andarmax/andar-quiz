@@ -105,7 +105,7 @@ export class QuizEngine {
     const earned = result.correct && firstCorrect && !isCustom
       ? Math.max(1, Math.floor(question.points * (this.challengeMode ? 1.5 : 1)))
       : 0;
-    if (earned) storage.addPoints(earned);
+    const awarded = earned > 0 && storage.addPoints(earned) ? earned : 0;
     this.session.attemptedIds.add(question.id);
     this.session.answers.push({
       id: question.id,
@@ -113,6 +113,7 @@ export class QuizEngine {
       mapel: question.mapel,
       correct: result.correct,
       answer: String(answer ?? ''),
+      pointsEarned: awarded,
     });
     if (result.correct) {
       this.session.correct += 1;
@@ -122,13 +123,13 @@ export class QuizEngine {
       this.session.incorrect += 1;
       this.session.streak = 0;
     }
-    this.session.pointsEarned += earned;
+    this.session.pointsEarned += awarded;
     const sessionComplete = this.session.attemptedIds.size >= this.session.questionIds.length;
     if (sessionComplete) {
       this.session.finished = true;
       this.saveSessionHistory();
     }
-    return { ...result, earned, firstCorrect, customQuestion: isCustom, question, sessionComplete };
+    return { ...result, earned: awarded, firstCorrect, customQuestion: isCustom, question, sessionComplete };
   }
 
   endSession() {

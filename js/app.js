@@ -234,9 +234,6 @@ function renderQuestion() {
     answerInput.setAttribute('aria-label', 'Jawabanmu');
     answerInput.placeholder = 'Ketik jawabanmu di sini…';
     answerInput.addEventListener('input', () => { selectedAnswer = answerInput.value; });
-    answerInput.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') submitAnswer();
-    });
     questionCard.append(answerInput);
   }
 
@@ -293,6 +290,7 @@ function presentResult(result) {
   appendImage(explanation, result.question.explanationImage, 'Ilustrasi pembahasan');
   document.querySelector('#result-next').textContent = result.sessionComplete ? 'Lihat ringkasan sesi' : 'Lanjutkan';
   resultDialog.showModal();
+  document.querySelector('#result-title').focus({ preventScroll: true });
   updateStats(result.earned);
 }
 
@@ -562,16 +560,19 @@ document.addEventListener('keydown', (event) => {
   if (resultDialog.open) {
     if (event.key === 'Enter' || event.key === 'Escape') {
       event.preventDefault();
+      event.stopImmediatePropagation();
       document.querySelector('#result-next').click();
     }
     return;
   }
   if (document.querySelector('#view-quiz').hidden || !engine) return;
   const target = event.target instanceof Element ? event.target : null;
-  if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+  if (target?.closest('textarea, select, [contenteditable="true"]')) return;
+  if (target?.closest('input') && engine.getCurrent()?.type !== 'fill') return;
+  if (target?.closest('button, a, [role="button"]') && !questionCard.contains(target)) return;
   if (event.key === 'Enter') {
-    if (target?.closest('button:not(.answer-choice), a, [role="button"]')) return;
     event.preventDefault();
+    event.stopImmediatePropagation();
     submitAnswer();
     return;
   }

@@ -101,7 +101,7 @@
     "points": 13,
     "question": "Pertukaran oksigen dan karbon dioksida di paru-paru terutama terjadi di ...",
     "image": "assets/images/smp/alveolus.svg",
-    "imageAlt": "Kantung alveolus yang dikelilingi kapiler darah.",
+    "imageAlt": "Kantung udara kecil yang dikelilingi pembuluh darah.",
     "options": [
       { "id": "A", "text": "Trakea" },
       { "id": "B", "text": "Bronkus" },
@@ -134,5 +134,179 @@
     "acceptedAnswers": ["went"],
     "hint": "Gunakan bentuk lampau tidak beraturan dari “go”.",
     "explanation": "Bentuk lampau “go” adalah “went”: “Yesterday, Rina went to school.”"
+  },
+  {
+    "id": "smp-mat-005",
+    "jenjang": "SMP",
+    "mapel": "Matematika",
+    "type": "mcq",
+    "points": 14,
+    "question": "Tiket dewasa berharga Rp18.000 dan tiket anak Rp12.000. Sebuah keluarga membeli 2 tiket dewasa dan 3 tiket anak dengan uang Rp100.000. Berapa uang kembaliannya?",
+    "options": [
+      { "id": "A", "text": "Rp10.000" },
+      { "id": "B", "text": "Rp28.000" },
+      { "id": "C", "text": "Rp24.000" },
+      { "id": "D", "text": "Rp36.000" }
+    ],
+    "answer": "B",
+    "correctIndex": 1,
+    "hint": "Hitung total harga kedua jenis tiket sebelum mengurangkannya dari uang yang dibayar.",
+    "explanation": "Total tiket = 2 × Rp18.000 + 3 × Rp12.000 = Rp36.000 + Rp36.000 = Rp72.000. Kembalian = Rp100.000 − Rp72.000 = Rp28.000."
+  },
+  {
+    "id": "smp-mat-006",
+    "jenjang": "SMP",
+    "mapel": "Matematika",
+    "type": "fill",
+    "points": 22,
+    "question": "Sebuah jaket berharga Rp240.000 mendapat diskon 15%. Berapa harga setelah diskon?",
+    "acceptedAnswers": ["204000", "204.000", "Rp204000", "Rp204.000", "204000 rupiah"],
+    "hint": "Hitung besar diskon terlebih dahulu, lalu kurangi dari harga awal.",
+    "explanation": "Diskon = 15% × Rp240.000 = Rp36.000. Harga setelah diskon = Rp240.000 − Rp36.000 = Rp204.000."
+  },
+  {
+    "id": "smp-mat-007",
+    "jenjang": "SMP",
+    "mapel": "Matematika",
+    "type": "mcq",
+    "points": 14,
+    "question": "Sebuah taman berbentuk persegi panjang memiliki keliling 34 m. Panjangnya 3 m lebih besar daripada lebarnya. Berapa luas taman?",
+    "options": [
+      { "id": "A", "text": "60 m²" },
+      { "id": "B", "text": "70 m²" },
+      { "id": "C", "text": "72 m²" },
+      { "id": "D", "text": "80 m²" }
+    ],
+    "answer": "B",
+    "correctIndex": 1,
+    "hint": "Gunakan setengah keliling untuk mendapatkan jumlah panjang dan lebar.",
+    "explanation": "Panjang + lebar = 34 ÷ 2 = 17. Jika panjang = lebar + 3, maka 2 × lebar + 3 = 17, sehingga lebar = 7 m dan panjang = 10 m. Luas = 10 × 7 = 70 m²."
+  },
+  {
+    "id": "smp-mat-008",
+    "jenjang": "SMP",
+    "mapel": "Matematika",
+    "type": "fill",
+    "points": 22,
+    "question": "Perbandingan sirup dan air adalah 2 : 5. Jika campuran dibuat dengan 750 ml air, berapa mililiter sirup yang diperlukan?",
+    "acceptedAnswers": ["300", "300 ml", "300ml"],
+    "hint": "Nilai lima bagian air adalah 750 ml; tentukan nilai dua bagian sirup.",
+    "explanation": "Satu bagian = 750 ÷ 5 = 150 ml. Sirup = 2 × 150 = 300 ml."
+  },
+  {
+    "id": "smp-fis-002",
+    "jenjang": "SMP",
+    "mapel": "Fisika",
+    "type": "mcq",
+    "points": 14,
+    "question": "Sebuah sepeda melaju 6 m/s selama 2 menit. Berapa jarak yang ditempuh?",
+    "options": [
+      { "id": "A", "text": "12 m" },
+      { "id": "B", "text": "120 m" },
+      { "id": "C", "text": "360 m" },
+      { "id": "D", "text": "720 m" }
+    ],
+    "answer": "D",
+    "correctIndex": 3,
+    "hint": "Ubah waktu ke detik, kemudian gunakan jarak = kelajuan × waktu.",
+    "explanation": "Dua menit = 120 detik. Jarak = 6 m/s × 120 s = 720 m."
+  },
+  {
+    "id": "smp-fis-003",
+    "jenjang": "SMP",
+    "mapel": "Fisika",
+    "type": "fill",
+    "points": 22,
+    "question": "Gaya 36 N mendorong kotak sejauh 4 m searah gaya. Berapa usaha yang dilakukan?",
+    "acceptedAnswers": ["144", "144 J", "144 joule"],
+    "hint": "Untuk gaya searah perpindahan, usaha adalah gaya dikalikan jarak.",
+    "explanation": "Usaha W = F × s = 36 N × 4 m = 144 joule."
+  },
+  {
+    "id": "smp-bio-002",
+    "jenjang": "SMP",
+    "mapel": "Biologi",
+    "type": "mcq",
+    "points": 13,
+    "question": "Tanaman yang diletakkan dekat jendela membengkok ke arah cahaya. Respons ini membantu tanaman untuk ...",
+    "options": [
+      { "id": "A", "text": "Menerima lebih banyak cahaya untuk fotosintesis" },
+      { "id": "B", "text": "Mengurangi kebutuhan air menjadi nol" },
+      { "id": "C", "text": "Mengubah akar menjadi daun" },
+      { "id": "D", "text": "Menghindari penyerapan mineral" }
+    ],
+    "answer": "A",
+    "correctIndex": 0,
+    "hint": "Hubungkan arah pertumbuhan dengan kebutuhan tumbuhan membuat makanan.",
+    "explanation": "Pertumbuhan ke arah cahaya disebut fototropisme. Daun memperoleh cahaya lebih banyak sehingga fotosintesis dapat berlangsung lebih efektif."
+  },
+  {
+    "id": "smp-ips-002",
+    "jenjang": "SMP",
+    "mapel": "IPS",
+    "type": "fill",
+    "points": 21,
+    "question": "Harga 1 kg beras naik dari Rp12.000 menjadi Rp15.000. Berapa persen kenaikannya dibanding harga awal?",
+    "acceptedAnswers": ["25", "25%", "25 persen"],
+    "hint": "Bagi selisih harga dengan harga awal, lalu kalikan 100%.",
+    "explanation": "Kenaikan = Rp15.000 − Rp12.000 = Rp3.000. Persentase kenaikan = 3.000 ÷ 12.000 × 100% = 25%."
+  },
+  {
+    "id": "smp-ing-002",
+    "jenjang": "SMP",
+    "mapel": "Bahasa Inggris",
+    "type": "mcq",
+    "points": 12,
+    "question": "Maya usually walks to school, but today it is raining heavily. She ___ the bus instead.",
+    "options": [
+      { "id": "A", "text": "take" },
+      { "id": "B", "text": "takes" },
+      { "id": "C", "text": "is taking" },
+      { "id": "D", "text": "took yesterday" }
+    ],
+    "answer": "C",
+    "correctIndex": 2,
+    "hint": "“Today” describes a temporary action happening in the present situation.",
+    "explanation": "The present continuous “is taking” fits a temporary action happening today. “Usually walks” describes her regular routine."
+  },
+  {
+    "id": "smp-ips-003",
+    "jenjang": "SMP",
+    "mapel": "IPS",
+    "type": "mcq",
+    "points": 13,
+    "question": "Setelah jalan baru dibangun, waktu pengiriman sayur dari desa ke kota berkurang. Dampak ekonomi yang paling masuk akal adalah ...",
+    "options": [
+      { "id": "A", "text": "Sayur lebih cepat sampai sehingga risiko rusak dan biaya angkut dapat berkurang" },
+      { "id": "B", "text": "Semua petani berhenti menanam sayur" },
+      { "id": "C", "text": "Jarak geografis antara desa dan kota menjadi nol" },
+      { "id": "D", "text": "Harga sayur pasti menjadi sama di setiap daerah" }
+    ],
+    "answer": "A",
+    "correctIndex": 0,
+    "hint": "Pertimbangkan pengaruh waktu tempuh terhadap barang yang mudah rusak.",
+    "explanation": "Transportasi yang lebih cepat dapat mengurangi waktu dan biaya pengiriman serta membantu sayuran tiba dalam kondisi lebih segar. Harga tetap dipengaruhi faktor lain, jadi tidak otomatis sama di semua tempat."
+  },
+  {
+    "id": "smp-mat-009",
+    "jenjang": "SMP",
+    "mapel": "Matematika",
+    "type": "fill",
+    "points": 23,
+    "question": "Suhu di kota A adalah −3°C. Suhu kota B 8°C lebih tinggi. Berapa suhu kota B?",
+    "acceptedAnswers": ["5", "5°C", "5 °C"],
+    "hint": "Tambahkan selisih suhu pada suhu kota A, termasuk tandanya.",
+    "explanation": "Suhu kota B = −3°C + 8°C = 5°C."
+  },
+  {
+    "id": "smp-informatika-001",
+    "jenjang": "SMP",
+    "mapel": "Informatika",
+    "type": "fill",
+    "points": 22,
+    "question": "Sebuah algoritma mengulang langkah selama nilai n lebih dari 1, lalu membagi n dengan 2. Jika n mulai dari 20, berapa kali langkah pembagian dijalankan sampai berhenti?",
+    "acceptedAnswers": ["5", "5 kali"],
+    "hint": "Urutkan nilai n setelah setiap pembagian dan berhenti saat nilainya tidak lebih dari 1.",
+    "explanation": "Urutannya 20 → 10 → 5 → 2,5 → 1,25 → 0,625. Kondisi masih benar pada 1,25, sehingga pembagian dilakukan 5 kali sebelum nilai menjadi 0,625. Jawaban: 5 kali."
   }
 ]

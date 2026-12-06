@@ -50,7 +50,7 @@
     "points": 12,
     "question": "Tiga perempat dari 20 kelereng adalah berapa?",
     "image": "assets/images/sd/pecahan-20.svg",
-    "imageAlt": "Lingkaran dibagi empat dengan tiga bagian diarsir, serta keterangan 20 kelereng.",
+    "imageAlt": "Ilustrasi pembagian sama besar untuk soal tentang kelereng.",
     "options": [
       { "id": "A", "text": "10 kelereng" },
       { "id": "B", "text": "12 kelereng" },
@@ -81,7 +81,7 @@
     "points": 12,
     "question": "Bagian tumbuhan yang menyerap air dari tanah adalah ...",
     "image": "assets/images/sd/akar-tumbuhan.svg",
-    "imageAlt": "Diagram tumbuhan yang menunjukkan akar di dalam tanah dan aliran air.",
+    "imageAlt": "Diagram tumbuhan dengan bagian di bawah permukaan tanah.",
     "options": [
       { "id": "A", "text": "Daun" },
       { "id": "B", "text": "Batang" },
@@ -90,7 +90,7 @@
     ],
     "answer": "C",
     "correctIndex": 2,
-    "hint": "Bagian ini tumbuh di dalam tanah.",
+    "hint": "Perhatikan fungsi bagian tumbuhan yang berada di bawah permukaan tanah.",
     "explanation": "Akar tumbuh di dalam tanah dan menyerap air serta mineral untuk tumbuhan."
   },
   {
@@ -101,7 +101,7 @@
     "points": 20,
     "question": "Pada tekanan udara normal, air mendidih pada suhu berapa derajat Celsius?",
     "acceptedAnswers": ["100", "100°C", "100 °C", "100 derajat Celsius"],
-    "hint": "Titik didih air pada skala Celsius adalah seratus derajat.",
+    "hint": "Ingat suhu saat gelembung terbentuk terus-menerus pada tekanan udara normal.",
     "explanation": "Pada tekanan udara normal, air mendidih pada suhu 100°C."
   },
   {
@@ -112,7 +112,7 @@
     "points": 12,
     "question": "Bagian peta yang menjelaskan arti simbol disebut ...",
     "image": "assets/images/sd/legenda-peta.svg",
-    "imageAlt": "Potongan peta dengan legenda simbol sungai dan jalan.",
+    "imageAlt": "Potongan peta dengan beberapa simbol dan keterangan.",
     "options": [
       { "id": "A", "text": "Skala" },
       { "id": "B", "text": "Mata angin" },
@@ -121,7 +121,7 @@
     ],
     "answer": "C",
     "correctIndex": 2,
-    "hint": "Periksa keterangan yang menerangkan tanda pada peta.",
+    "hint": "Temukan bagian peta yang membantu pembaca memahami arti tanda.",
     "explanation": "Legenda berisi keterangan arti simbol, seperti garis biru untuk sungai atau garis hitam untuk jalan."
   },
   {
@@ -134,5 +134,168 @@
     "acceptedAnswers": ["malas"],
     "hint": "Pikirkan sifat orang yang enggan menyelesaikan tugas.",
     "explanation": "Lawan kata “rajin” adalah “malas”."
+  },
+  {
+    "id": "sd-mat-005",
+    "jenjang": "SD",
+    "mapel": "Matematika",
+    "type": "mcq",
+    "points": 12,
+    "question": "Toko memiliki 6 kotak pensil. Setiap kotak berisi 8 pensil. Setelah 7 pensil terjual, berapa pensil yang tersisa?",
+    "options": [
+      { "id": "A", "text": "41 pensil" },
+      { "id": "B", "text": "48 pensil" },
+      { "id": "C", "text": "55 pensil" },
+      { "id": "D", "text": "56 pensil" }
+    ],
+    "answer": "A",
+    "correctIndex": 0,
+    "hint": "Cari jumlah pensil mula-mula, lalu kurangi yang terjual.",
+    "explanation": "Jumlah mula-mula adalah 6 × 8 = 48 pensil. Setelah 7 terjual, tersisa 48 − 7 = 41 pensil."
+  },
+  {
+    "id": "sd-mat-006",
+    "jenjang": "SD",
+    "mapel": "Matematika",
+    "type": "fill",
+    "points": 20,
+    "question": "Sebuah pita panjangnya 3 m 40 cm. Rani memakai 125 cm. Berapa sentimeter pita yang tersisa?",
+    "acceptedAnswers": ["215", "215 cm", "215 sentimeter"],
+    "hint": "Ubah seluruh panjang ke sentimeter sebelum mengurangkan.",
+    "explanation": "3 m 40 cm = 340 cm. Sisa pita = 340 − 125 = 215 cm."
+  },
+  {
+    "id": "sd-mat-007",
+    "jenjang": "SD",
+    "mapel": "Matematika",
+    "type": "mcq",
+    "points": 13,
+    "question": "Pola bilangan 4, 7, 13, 22, ... bertambah dengan selisih yang naik 3 setiap langkah. Bilangan berikutnya adalah ...",
+    "options": [
+      { "id": "A", "text": "31" },
+      { "id": "B", "text": "33" },
+      { "id": "C", "text": "34" },
+      { "id": "D", "text": "37" }
+    ],
+    "answer": "C",
+    "correctIndex": 2,
+    "hint": "Tuliskan selisih berurutan antara setiap dua bilangan.",
+    "explanation": "Selisihnya 3, 6, dan 9. Selisih berikutnya 12, sehingga bilangan selanjutnya 22 + 12 = 34."
+  },
+  {
+    "id": "sd-mat-008",
+    "jenjang": "SD",
+    "mapel": "Matematika",
+    "type": "fill",
+    "points": 21,
+    "question": "Satu loyang dipotong menjadi 8 bagian sama besar. Tiga bagian dimakan saat makan siang dan dua bagian saat makan malam. Berapa bagian yang tersisa?",
+    "acceptedAnswers": ["3", "3 bagian"],
+    "hint": "Jumlahkan bagian yang dimakan, kemudian kurangi dari seluruh potongan.",
+    "explanation": "Bagian yang dimakan = 3 + 2 = 5. Sisa bagian = 8 − 5 = 3."
+  },
+  {
+    "id": "sd-ipa-004",
+    "jenjang": "SD",
+    "mapel": "IPA",
+    "type": "mcq",
+    "points": 13,
+    "question": "Dua tanaman sejenis mendapat air dan tanah yang sama. Tanaman P diletakkan di tempat terang, sedangkan Q di lemari gelap. Setelah beberapa hari Q pucat dan lemah. Kesimpulan terbaik adalah ...",
+    "options": [
+      { "id": "A", "text": "Tanaman memerlukan cahaya untuk tumbuh sehat" },
+      { "id": "B", "text": "Tanaman Q memerlukan lebih banyak tanah" },
+      { "id": "C", "text": "Air membuat tanaman berubah pucat" },
+      { "id": "D", "text": "Tanaman tidak dapat tumbuh di dalam pot" }
+    ],
+    "answer": "A",
+    "correctIndex": 0,
+    "hint": "Bandingkan satu-satunya keadaan yang berbeda antara P dan Q.",
+    "explanation": "Kedua tanaman menerima air dan tanah yang sama, tetapi hanya Q kekurangan cahaya. Perbedaan hasil mendukung kesimpulan bahwa cahaya diperlukan untuk pertumbuhan sehat."
+  },
+  {
+    "id": "sd-ipa-005",
+    "jenjang": "SD",
+    "mapel": "IPA",
+    "type": "fill",
+    "points": 20,
+    "question": "Es batu diletakkan di piring dan mencair menjadi air. Perubahan wujud dari padat menjadi cair disebut apa?",
+    "acceptedAnswers": ["mencair", "peleburan"],
+    "hint": "Perubahan ini terjadi ketika zat padat menerima panas.",
+    "explanation": "Mencair atau melebur adalah perubahan wujud dari padat menjadi cair. Es menerima panas dari lingkungan lalu berubah menjadi air."
+  },
+  {
+    "id": "sd-ipa-006",
+    "jenjang": "SD",
+    "mapel": "IPA",
+    "type": "mcq",
+    "points": 12,
+    "question": "Bayangan tiang paling pendek terlihat sekitar tengah hari. Penjelasan yang paling tepat adalah ...",
+    "options": [
+      { "id": "A", "text": "Matahari tampak paling tinggi sehingga bayangan jatuh lebih dekat ke tiang" },
+      { "id": "B", "text": "Tiang menyusut ketika udara panas" },
+      { "id": "C", "text": "Tanah menyerap seluruh cahaya matahari" },
+      { "id": "D", "text": "Matahari berhenti bergerak pada tengah hari" }
+    ],
+    "answer": "A",
+    "correctIndex": 0,
+    "hint": "Pikirkan arah datang cahaya saat posisi Matahari tampak tinggi.",
+    "explanation": "Saat Matahari tampak tinggi, sinarnya jatuh lebih tegak pada tiang. Karena itu bayangan memanjang lebih sedikit di permukaan tanah."
+  },
+  {
+    "id": "sd-ips-002",
+    "jenjang": "SD",
+    "mapel": "IPS",
+    "type": "fill",
+    "points": 20,
+    "question": "Pada peta, jarak rumah ke sekolah 4 cm. Jika 1 cm mewakili 2 km, berapa jarak sebenarnya?",
+    "acceptedAnswers": ["8", "8 km", "8 kilometer"],
+    "hint": "Kalikan jarak pada peta dengan jarak yang diwakili setiap sentimeter.",
+    "explanation": "Jarak sebenarnya = 4 cm × 2 km per cm = 8 km."
+  },
+  {
+    "id": "sd-ips-003",
+    "jenjang": "SD",
+    "mapel": "IPS",
+    "type": "mcq",
+    "points": 12,
+    "question": "Desa A menghasilkan banyak sayuran, sedangkan kota B memiliki banyak pasar. Hubungan ekonomi yang paling mungkin terjadi adalah ...",
+    "options": [
+      { "id": "A", "text": "Desa memasok sayuran ke kota dan kota menyediakan pasar bagi hasil panen" },
+      { "id": "B", "text": "Kota berhenti membeli bahan pangan dari desa" },
+      { "id": "C", "text": "Desa hanya menjual sayur kepada desa lain" },
+      { "id": "D", "text": "Pasar kota membuat sayuran tidak dapat tumbuh di desa" }
+    ],
+    "answer": "A",
+    "correctIndex": 0,
+    "hint": "Hubungkan barang yang dihasilkan desa dengan kebutuhan pasar kota.",
+    "explanation": "Desa menghasilkan sayuran dan kota menyediakan banyak pembeli serta pasar. Perdagangan menghubungkan hasil produksi desa dengan kebutuhan masyarakat kota."
+  },
+  {
+    "id": "sd-bindo-002",
+    "jenjang": "SD",
+    "mapel": "Bahasa Indonesia",
+    "type": "fill",
+    "points": 20,
+    "question": "Kalimat “Walaupun hujan deras, pertandingan tetap berlangsung” menunjukkan hubungan makna apa?",
+    "acceptedAnswers": ["pertentangan", "kontras", "konsesif", "konsesi"],
+    "hint": "Keadaan hujan biasanya menghambat pertandingan, tetapi kejadian berikutnya berbeda.",
+    "explanation": "Kalimat tersebut menyatakan pertentangan: hujan deras biasanya menjadi hambatan, tetapi pertandingan tetap berlangsung."
+  },
+  {
+    "id": "sd-bindo-003",
+    "jenjang": "SD",
+    "mapel": "Bahasa Indonesia",
+    "type": "mcq",
+    "points": 12,
+    "question": "Bacalah: “Dina membawa botol minum sendiri. Ia mengisi ulang botol itu di sekolah agar tidak membeli minuman dalam kemasan.” Gagasan utama paragraf adalah ...",
+    "options": [
+      { "id": "A", "text": "Dina mengurangi sampah kemasan dengan membawa botol isi ulang" },
+      { "id": "B", "text": "Dina tidak suka minum di sekolah" },
+      { "id": "C", "text": "Sekolah tidak menyediakan air minum" },
+      { "id": "D", "text": "Semua botol minum terbuat dari plastik sekali pakai" }
+    ],
+    "answer": "A",
+    "correctIndex": 0,
+    "hint": "Perhatikan tindakan Dina dan tujuan yang dijelaskan dalam kalimat kedua.",
+    "explanation": "Dua kalimat menjelaskan tindakan membawa serta mengisi ulang botol untuk menghindari kemasan sekali pakai. Itulah gagasan utama paragraf."
   }
 ]

@@ -99,8 +99,11 @@ export const storage = {
   hasAnswered(id) { return state.answeredIds.includes(id); },
   addPoints(amount) {
     if (!Number.isFinite(amount) || amount <= 0) return false;
+    const previousPoints = state.points;
     state.points += Math.floor(amount);
-    return persist();
+    if (persist()) return true;
+    state.points = previousPoints;
+    return false;
   },
   spendPoints(amount) {
     if (!Number.isFinite(amount) || amount < 0 || state.points < amount) return false;

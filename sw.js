@@ -1,4 +1,4 @@
-const CACHE_NAME = 'andar-quiz-shell-v12';
+const CACHE_NAME = 'andar-quiz-shell-v13';
 const CORE_ASSETS = [
   './',
   './index.html',

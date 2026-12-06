@@ -134,5 +134,197 @@
     "acceptedAnswers": ["22", "22 desimal"],
     "hint": "Bobot digit dari kanan ke kiri adalah 1, 2, 4, 8, dan 16.",
     "explanation": "10110₂ = (1 × 16) + (0 × 8) + (1 × 4) + (1 × 2) + (0 × 1) = 22₁₀."
+  },
+  {
+    "id": "sma-mat-004",
+    "jenjang": "SMA",
+    "mapel": "Matematika",
+    "type": "mcq",
+    "points": 15,
+    "question": "Titik puncak parabola y = x² − 6x + 5 memiliki koordinat ...",
+    "options": [
+      { "id": "A", "text": "(3, −4)" },
+      { "id": "B", "text": "(−3, −4)" },
+      { "id": "C", "text": "(3, 5)" },
+      { "id": "D", "text": "(6, 5)" }
+    ],
+    "answer": "A",
+    "correctIndex": 0,
+    "hint": "Lengkapi kuadrat atau gunakan x puncak = −b/(2a), lalu substitusikan nilai x.",
+    "explanation": "Untuk y = x² − 6x + 5, x puncak = −(−6)/(2 × 1) = 3. Substitusi memberi y = 9 − 18 + 5 = −4, sehingga puncaknya (3, −4)."
+  },
+  {
+    "id": "sma-mat-005",
+    "jenjang": "SMA",
+    "mapel": "Matematika",
+    "type": "fill",
+    "points": 24,
+    "question": "Nilai 5, 9, 13, ... membentuk barisan aritmetika. Berapa jumlah 20 suku pertamanya?",
+    "acceptedAnswers": ["860", "860 suku"],
+    "hint": "Tentukan suku ke-20 dari beda tetap, lalu gunakan rumus jumlah barisan aritmetika.",
+    "explanation": "Suku pertama a = 5 dan beda d = 4. Suku ke-20 adalah 5 + 19 × 4 = 81. Jumlahnya S₂₀ = 20/2 × (5 + 81) = 10 × 86 = 860."
+  },
+  {
+    "id": "sma-mat-006",
+    "jenjang": "SMA",
+    "mapel": "Matematika",
+    "type": "mcq",
+    "points": 15,
+    "question": "Dari 5 siswa akan dipilih ketua dan sekretaris yang berbeda. Berapa banyak susunan pemilihan yang mungkin?",
+    "options": [
+      { "id": "A", "text": "10" },
+      { "id": "B", "text": "15" },
+      { "id": "C", "text": "20" },
+      { "id": "D", "text": "25" }
+    ],
+    "answer": "C",
+    "correctIndex": 2,
+    "hint": "Pilihan ketua menentukan siapa yang masih dapat dipilih menjadi sekretaris.",
+    "explanation": "Ada 5 pilihan ketua. Setelah ketua dipilih, tersisa 4 pilihan sekretaris. Karena jabatannya berbeda, urutan berpengaruh: 5 × 4 = 20 susunan."
+  },
+  {
+    "id": "sma-mat-007",
+    "jenjang": "SMA",
+    "mapel": "Matematika",
+    "type": "fill",
+    "points": 23,
+    "question": "Sebuah barang seharga Rp200.000 naik 10%, lalu mendapat potongan 10% dari harga baru. Berapa harga akhirnya?",
+    "acceptedAnswers": ["198000", "198.000", "Rp198000", "Rp198.000"],
+    "hint": "Terapkan kenaikan dan potongan secara berurutan; persentase kedua dihitung dari harga setelah kenaikan.",
+    "explanation": "Setelah naik 10%, harga menjadi Rp200.000 × 1,10 = Rp220.000. Potongan 10% dari harga baru menghasilkan Rp220.000 × 0,90 = Rp198.000. Perubahan persentase berurutan tidak saling menghapus."
+  },
+  {
+    "id": "sma-fis-002",
+    "jenjang": "SMA",
+    "mapel": "Fisika",
+    "type": "mcq",
+    "points": 15,
+    "question": "Resistor 6 Ω dan 3 Ω dipasang paralel pada sumber 12 V. Berapa arus total dari sumber?",
+    "options": [
+      { "id": "A", "text": "2 A" },
+      { "id": "B", "text": "4 A" },
+      { "id": "C", "text": "6 A" },
+      { "id": "D", "text": "12 A" }
+    ],
+    "answer": "C",
+    "correctIndex": 2,
+    "hint": "Hitung hambatan ekuivalen paralel, kemudian gunakan hukum Ohm.",
+    "explanation": "1/Rₑq = 1/6 + 1/3 = 1/2, sehingga Rₑq = 2 Ω. Arus total I = V/Rₑq = 12/2 = 6 A."
+  },
+  {
+    "id": "sma-fis-003",
+    "jenjang": "SMA",
+    "mapel": "Fisika",
+    "type": "fill",
+    "points": 24,
+    "question": "Benda 0,5 kg menerima kalor 4.200 J. Jika kalor jenisnya 420 J/(kg·°C), berapa kenaikan suhunya?",
+    "acceptedAnswers": ["20", "20°C", "20 °C"],
+    "hint": "Gunakan Q = m c ΔT dan susun ulang untuk mencari perubahan suhu.",
+    "explanation": "ΔT = Q/(m c) = 4.200/(0,5 × 420) = 4.200/210 = 20°C."
+  },
+  {
+    "id": "sma-kimia-003",
+    "jenjang": "SMA",
+    "mapel": "Kimia",
+    "type": "mcq",
+    "points": 14,
+    "question": "Persamaan 2H₂ + O₂ → 2H₂O. Jika tersedia 5 mol H₂ dan 2 mol O₂, berapa mol H₂O maksimum yang dapat terbentuk?",
+    "options": [
+      { "id": "A", "text": "2 mol" },
+      { "id": "B", "text": "4 mol" },
+      { "id": "C", "text": "5 mol" },
+      { "id": "D", "text": "7 mol" }
+    ],
+    "answer": "B",
+    "correctIndex": 1,
+    "hint": "Bandingkan jumlah pereaksi dengan rasio koefisien untuk menemukan pereaksi pembatas.",
+    "explanation": "Setiap 1 mol O₂ memerlukan 2 mol H₂ dan menghasilkan 2 mol H₂O. Dua mol O₂ memerlukan 4 mol H₂, tersedia 5 mol sehingga O₂ menjadi pereaksi pembatas dan menghasilkan 4 mol H₂O."
+  },
+  {
+    "id": "sma-kimia-004",
+    "jenjang": "SMA",
+    "mapel": "Kimia",
+    "type": "fill",
+    "points": 23,
+    "question": "Larutan HCl kuat memiliki konsentrasi 0,001 mol/L. Berapa pH larutan tersebut?",
+    "acceptedAnswers": ["3", "pH 3"],
+    "hint": "HCl terionisasi sempurna; gunakan pH = −log[H⁺].",
+    "explanation": "HCl kuat menghasilkan [H⁺] = 0,001 = 10⁻³ mol/L. Maka pH = −log(10⁻³) = 3."
+  },
+  {
+    "id": "sma-bio-002",
+    "jenjang": "SMA",
+    "mapel": "Biologi",
+    "type": "mcq",
+    "points": 15,
+    "question": "Tanaman berdaun hijau disimpan dalam gelap sampai cadangan patinya habis, lalu sebagian daun ditutup kertas hitam dan tanaman disinari. Bagian daun mana yang diperkirakan membentuk pati setelah uji iodin?",
+    "options": [
+      { "id": "A", "text": "Hanya bagian daun yang menerima cahaya" },
+      { "id": "B", "text": "Hanya bagian yang tertutup kertas" },
+      { "id": "C", "text": "Seluruh daun, karena pati selalu terbentuk tanpa cahaya" },
+      { "id": "D", "text": "Tidak ada bagian, karena klorofil menghilang dalam dua hari" }
+    ],
+    "answer": "A",
+    "correctIndex": 0,
+    "hint": "Pikirkan bahan yang dibutuhkan fotosintesis dan tujuan menutup sebagian daun.",
+    "explanation": "Pati terbentuk dari hasil fotosintesis. Setelah cadangan pati awal dikurangi dengan menyimpan tanaman dalam gelap, hanya bagian yang menerima cahaya dapat berfotosintesis dan menghasilkan pati yang terdeteksi oleh iodin."
+  },
+  {
+    "id": "sma-bio-003",
+    "jenjang": "SMA",
+    "mapel": "Biologi",
+    "type": "fill",
+    "points": 23,
+    "question": "Persilangan Aa × Aa menghasilkan keturunan dengan rasio fenotipe dominan : resesif 3 : 1. Jika terdapat 80 keturunan, berapa yang diperkirakan berfenotipe resesif?",
+    "acceptedAnswers": ["20", "20 individu"],
+    "hint": "Satu dari empat bagian rasio fenotipe adalah resesif.",
+    "explanation": "Rasio resesif = 1/(3 + 1) = 1/4. Perkiraan jumlahnya = 1/4 × 80 = 20 individu."
+  },
+  {
+    "id": "sma-ekonomi-002",
+    "jenjang": "SMA",
+    "mapel": "Ekonomi",
+    "type": "mcq",
+    "points": 15,
+    "question": "Harga produk turun dari Rp10.000 menjadi Rp8.000. Jumlah yang diminta naik dari 100 menjadi 130 unit. Dengan metode persentase terhadap nilai awal, berapa elastisitas harga permintaannya secara absolut?",
+    "options": [
+      { "id": "A", "text": "0,6" },
+      { "id": "B", "text": "1,0" },
+      { "id": "C", "text": "1,5" },
+      { "id": "D", "text": "2,0" }
+    ],
+    "answer": "C",
+    "correctIndex": 2,
+    "hint": "Hitung persentase perubahan jumlah dan harga terhadap nilai awal, lalu bagi keduanya.",
+    "explanation": "Jumlah naik 30%, sedangkan harga turun 20%. Elastisitas absolut = 30% ÷ 20% = 1,5; permintaan bersifat elastis."
+  },
+  {
+    "id": "sma-informatika-002",
+    "jenjang": "SMA",
+    "mapel": "Informatika",
+    "type": "fill",
+    "points": 23,
+    "question": "Algoritma mengatur total = 0, lalu untuk setiap bilangan bulat i dari 1 sampai 5 menambahkan 2 × i ke total. Berapa nilai akhir total?",
+    "acceptedAnswers": ["30"],
+    "hint": "Jumlahkan hasil 2 × i untuk kelima nilai i, atau gunakan rumus jumlah bilangan berurutan.",
+    "explanation": "Total = 2(1 + 2 + 3 + 4 + 5) = 2 × 15 = 30."
+  },
+  {
+    "id": "sma-informatika-003",
+    "jenjang": "SMA",
+    "mapel": "Informatika",
+    "type": "mcq",
+    "points": 14,
+    "question": "Sebuah daftar terurut berisi 64 data. Pencarian biner selalu membuang setengah bagian yang tidak mungkin pada tiap langkah. Paling banyak berapa langkah pemeriksaan diperlukan untuk menemukan data?",
+    "options": [
+      { "id": "A", "text": "6" },
+      { "id": "B", "text": "7" },
+      { "id": "C", "text": "32" },
+      { "id": "D", "text": "64" }
+    ],
+    "answer": "B",
+    "correctIndex": 1,
+    "hint": "Hitung berapa kali ukuran ruang pencarian dibagi dua sampai tinggal satu data.",
+    "explanation": "Setelah 6 pembagian dua, 64 data menyisakan 1 data. Pemeriksaan terakhir pada data tersebut membutuhkan satu langkah lagi, jadi batas terburuknya 6 + 1 = 7 langkah."
   }
 ]
